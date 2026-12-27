@@ -137,3 +137,22 @@ Owner uploaded and ran the Phase 3 Wi-Fi gallery firmware and reported Phase 3 s
 - A dedicated GPIO4-only test sketch and wiring instructions are being added.
 - No slider wiring or GPIO4 hardware test has been reported yet.
 - Do not treat GPIO4 as approved for final integration until its behavior is confirmed on the user's board.
+
+
+## 2026-12-27 — Phase 4B GPIO4 slider test: candidate rejected
+
+Owner uploaded the isolated GPIO4 slider test and reported:
+
+- Initial Serial state: `[SLIDER] Position 1 / ACTIVE (GPIO4 LOW)`.
+- Moving the slider produced no further state-change messages.
+- Onboard flash LED visibly turned on/off as the slider moved.
+- GPIO4 measured approximately 1.11V relative to GND.
+- Slider ground used the same GND reference shared with USB-to-TTL and the successful GPIO13 test.
+
+Conclusion:
+- GPIO4 did not behave as a clean digital input in this arrangement.
+- The onboard flash LED interaction is consistent with GPIO4's known board connection.
+- GPIO4 is rejected for final slider control using this wiring.
+- The shared ground is not the leading suspect because GPIO13 worked with the same reference.
+- Slider wiring should be removed with all power disconnected.
+- Next step: investigate an external input expander or another reviewed interface strategy; do not try another GPIO without a full pin/boot/camera/SD audit.
