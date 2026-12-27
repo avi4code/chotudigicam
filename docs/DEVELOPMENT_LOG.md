@@ -194,3 +194,27 @@ Conclusion:
 - Metal slider remains disconnected and unassigned; GPIO4 remains rejected.
 - Added isolated Phase 4D logic-test sketch and instructions. The test does not initialize camera, Wi-Fi or SD and does not capture photos.
 - M04D hardware test: pending owner test.
+
+
+## 2026-12-27 — Phase 4D maintained-toggle shutter logic: PASSED
+
+Owner uploaded the Phase 4D isolated logic test and reported the expected Serial sequence:
+
+```
+[SHUTTER] ON at startup; no photo event generated.
+[SHUTTER] Flip OFF to arm the shutter.
+[SHUTTER] OFF / READY — next ON transition will capture.
+[SHUTTER EVENT] One photo would be captured here.
+[SHUTTER] OFF / READY — next ON transition will capture.
+[SHUTTER EVENT] One photo would be captured here.
+[SHUTTER] OFF / READY — next ON transition will capture.
+```
+
+- Startup with the toggle ON did not generate an event.
+- Moving to OFF armed the shutter.
+- Each OFF -> ON transition generated one event.
+- Returning ON -> OFF rearmed it.
+- Multiple repeated cycles behaved correctly.
+- M04D / Phase 4D: **PASSED (owner-reported hardware test)**.
+- This was still an isolated logic test; camera, Wi-Fi and SD were not initialized and no photo was saved.
+- Next milestone: integrate GPIO13 shutter events with OV3660 capture, unique microSD filenames and the existing Phase 3 Wi-Fi gallery.
