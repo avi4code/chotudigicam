@@ -165,3 +165,21 @@ Conclusion:
 - Owner confirmed the white flash LED remained continuously on after removing the slider wiring, while the ESP32-CAM continued booting and printing the Phase 4B test banner.
 - Next test: owner manually uploads Phase 4C with both switches disconnected and observes the white flash LED.
 - This diagnostic has not yet been run; no hardware conclusion is recorded.
+
+
+## 2026-12-27 — Phase 4C GPIO4-untouched diagnostic: PASSED
+
+Owner uploaded the Phase 4C diagnostic with both switches disconnected. The Serial Monitor continued printing:
+
+```
+[RUNNING] GPIO4 remains untouched by this sketch.
+```
+
+Owner confirmed the onboard white flash LED stayed OFF.
+
+Conclusion:
+- The ESP32-CAM booted and Serial output continued normally.
+- With GPIO4 left unconfigured by the diagnostic sketch, the white flash LED stayed off.
+- The earlier continuously-on LED behaviour was associated with the Phase 4B firmware configuration of GPIO4 as an input with pull-up; this supports a firmware/pin-configuration interaction, not a confirmed hardware fault.
+- This does not make GPIO4 suitable for the slider. GPIO4 remains rejected for the current slider wiring.
+- Both switches remain disconnected pending a reviewed control design.
