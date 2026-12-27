@@ -65,3 +65,17 @@ Send:
 - Whether a photo download completed.
 
 Do not format the card or delete files if anything fails. Stop and share the exact error output.
+
+
+## Owner-reported test result — 2026-12-27
+
+**Result: PASSED.** The owner uploaded and ran the sketch successfully. Serial Monitor confirmed OV3660 sensor PID 0x3660, camera ready, SD mounted, Wi-Fi AP started and HTTP server listening.
+
+Observed diagnostics:
+- SD capacity: 3781 MB
+- SD used: 166 MB
+- AP SSID: CHOTUDIGICAM
+- AP address: http://192.168.4.1/
+- HTTP server: port 80
+
+The owner reported Phase 3 successful and provided three 320 × 240 camera JPEG images. No card formatting or destructive file operation was performed by this read-only firmware.
