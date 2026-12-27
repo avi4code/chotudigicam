@@ -24,7 +24,7 @@ Mount the existing card without formatting and save JPEGs under unused filenames
 
 ### M03 — Wi-Fi photo transfer
 Create a password-protected ESP32-CAM access point. A phone connects directly (no internet required) and uses a browser gallery to preview/list and download JPEGs.
-**Status: FIRMWARE WRITTEN; HARDWARE TEST PENDING.** A read-only AP + browser gallery sketch has been added at `firmware/phase3_wifi_gallery/phase3_wifi_gallery.ino`. It has not yet been uploaded or tested on the camera.
+**Status: PASSED (owner-reported hardware test).** The read-only AP + browser gallery sketch at `firmware/phase3_wifi_gallery/phase3_wifi_gallery.ino` was uploaded and run. Serial output confirmed the OV3660, SD mount, AP at `192.168.4.1` and HTTP server on port 80. The owner reported the phase successful and supplied three 320 × 240 JPEG images.
 
 ### M04 — Physical controls
 Use the tested toggle and slider switches only after confirming orientation and reviewing GPIO constraints. Implement state-change handling and preserve unique filenames.
