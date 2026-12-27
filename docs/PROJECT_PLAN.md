@@ -8,6 +8,8 @@ Planned product experience:
 - Take still photos
 - Save photos to microSD
 - Operate initially without a display
+- Connect a phone directly to the camera over Wi-Fi
+- Browse and download saved JPEGs through a phone browser
 - Use physical controls for capture
 - Add a display and photo review later if desired
 - Run from a suitable battery/power system
@@ -35,28 +37,38 @@ These are goals, not completed features.
 
 **Status:** passed based on four reported successful writes. Opening the photos on another device has not yet been verified.
 
-### M03 — Headless camera controls
-- Keep the camera display-free for this prototype stage
-- Select and verify a safe available GPIO for a physical shutter button
-- Add debouncing and one-photo-per-press behavior
-- Keep Serial diagnostics for capture and storage status
-- Avoid overwriting existing files
+### M03 — Wi-Fi photo transfer
+- ESP32-CAM creates a password-protected Wi-Fi access point.
+- Phone connects directly to the camera; internet is not required.
+- A lightweight browser page lists and previews photos on the microSD card.
+- User can download individual JPEG files.
+- Keep Wi-Fi off during normal capture unless explicitly enabled, to reduce power use.
 
-**Exit condition:** a physical button reliably captures and saves a new photo without requiring a computer interaction.
+**Exit condition:** phone can connect, view the gallery, and download a saved photo.
 
-### M04 — Standalone integration
-- Select a suitable battery and regulated power design
-- Measure current draw and runtime
-- Add safe charging/power management
-- Design and test enclosure
-- Check heat, resets and reliability
+### M04 — Headless physical controls
+- Keep the camera display-free for this prototype stage.
+- Confirm switch type and electrical ratings before wiring.
+- Select and verify a safe available GPIO for a shutter input.
+- Add debouncing and one-photo-per-activation behavior.
+- Keep Serial diagnostics for capture and storage status.
+- Avoid overwriting existing files.
+
+**Exit condition:** a physical control reliably captures and saves a new photo without requiring a computer interaction.
+
+### M05 — Standalone integration
+- Select a suitable battery and regulated power design.
+- Measure current draw and runtime.
+- Add safe charging/power management.
+- Design and test enclosure.
+- Check heat, resets and reliability.
 
 **Exit condition:** camera operates reliably as a standalone prototype.
 
 ### Later optional milestone — Display and photo review
-- Select a display after checking pin availability and memory
-- Implement live preview and photo review
-- Develop the retro camera UI
+- Select a display after checking pin availability and memory.
+- Implement live preview and photo review.
+- Develop the retro camera UI.
 
 This is deferred; do not make display hardware a dependency for the headless prototype.
 
