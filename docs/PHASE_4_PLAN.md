@@ -1,5 +1,12 @@
 # Phase 4 — Physical controls
 
+## Revised control design
+
+- Red maintained DPDT toggle: shutter on GPIO13. OFF -> ON emits one capture event; ON -> OFF rearms it. Repeat OFF -> ON for the next photo. This one-shot workflow avoids needing a momentary button.
+- Metal DPDT slider: keep disconnected and unassigned until a safe interface is designed.
+- Do not use the red toggle as a power switch while FTDI is powering the board. Master power switching can be revisited with a proper battery power path.
+- Keep the Phase 3 phone Wi-Fi gallery as the current Wi-Fi control method.
+
 ## Goal
 
 Add physical switch controls to the display-free camera while preserving camera capture, microSD storage and the Phase 3 phone gallery.
@@ -13,6 +20,7 @@ Intended controls:
 - **M04A / GPIO13 toggle input test: PASSED.** Both positions were repeatedly detected in the isolated test.
 - **M04B / GPIO4 slider input test: NOT PASSED.** The LED changed with slider movement, GPIO4 measured approximately 1.11V, and no further Serial state transitions were printed. GPIO4 is rejected for this wiring arrangement.
 - **M04C / GPIO4-untouched diagnostic: PASSED.** With both switches disconnected and a sketch that does not configure GPIO4, the white flash LED stayed OFF and Serial heartbeat continued. The earlier LED-on state was associated with the Phase 4B GPIO4 input configuration; no hardware damage is established.
+- **M04D / maintained-toggle shutter logic:** isolated test sketch prepared; awaiting owner test.
 - Neither switch is integrated into the camera/Wi-Fi application.
 
 ## GPIO review
@@ -53,7 +61,12 @@ The ESP32-CAM pin budget is now the main design constraint. Do not simply move t
 - **Passed 2026-12-27.** With both switches disconnected, the minimal sketch left GPIO4 untouched; the white flash LED stayed OFF and Serial heartbeat continued.
 - This confirms normal LED-off behaviour with GPIO4 unconfigured. It does not validate GPIO4 as a switch input.
 
-### M04D — Integrate and test
+### M04E — Integrate shutter with camera and SD
+- Preserve existing photos; never format, delete or intentionally overwrite.
+
+### M04F — Revisit Wi-Fi control
+- Keep the Phase 3 phone gallery available.
+- Revisit slider assignment only after a complete safe interface/pin review.
 - Combine camera capture, unique microSD filenames, switch handling and Wi-Fi gallery.
 - Wi-Fi mode must be selected reliably and preserve the Phase 3 gallery.
 - Never format the card or intentionally overwrite/delete existing photos.
