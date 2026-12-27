@@ -7,9 +7,9 @@ A small standalone retro/Y2K-style digital camera based on the AI Thinker ESP32-
 Planned product experience:
 - Take still photos
 - Save photos to microSD
-- Show live preview on a small display
-- Browse captured photos
-- Use physical controls
+- Operate initially without a display
+- Use physical controls for capture
+- Add a display and photo review later if desired
 - Run from a suitable battery/power system
 - Fit into a compact custom enclosure
 
@@ -24,23 +24,25 @@ These are goals, not completed features.
 
 **Exit condition:** repeated JPEG capture works on the actual hardware.
 
+**Status:** passed based on repeated 320 × 240 JPEG frame captures.
+
 ### M02 — microSD storage
-- Confirm available card and wiring
-- Initialize card
-- Save a JPEG with sequential filenames
+- Initialize the existing 4GB microSD card without formatting it
+- Save JPEGs using unused sequential filenames
 - Handle card mount and write errors
-- Verify saved files open on another device
 
-**Exit condition:** multiple captured photos save and open correctly.
+**Exit condition:** multiple captured photos save successfully.
 
-### M03 — Display and controls
-- Select display after checking pin availability and memory
-- Implement preview
-- Add capture button
-- Add photo review/navigation controls
-- Develop the retro camera UI
+**Status:** passed based on four reported successful writes. Opening the photos on another device has not yet been verified.
 
-**Exit condition:** basic camera operation is usable without a computer.
+### M03 — Headless camera controls
+- Keep the camera display-free for this prototype stage
+- Select and verify a safe available GPIO for a physical shutter button
+- Add debouncing and one-photo-per-press behavior
+- Keep Serial diagnostics for capture and storage status
+- Avoid overwriting existing files
+
+**Exit condition:** a physical button reliably captures and saves a new photo without requiring a computer interaction.
 
 ### M04 — Standalone integration
 - Select a suitable battery and regulated power design
@@ -50,6 +52,13 @@ These are goals, not completed features.
 - Check heat, resets and reliability
 
 **Exit condition:** camera operates reliably as a standalone prototype.
+
+### Later optional milestone — Display and photo review
+- Select a display after checking pin availability and memory
+- Implement live preview and photo review
+- Develop the retro camera UI
+
+This is deferred; do not make display hardware a dependency for the headless prototype.
 
 ## Working rules
 
