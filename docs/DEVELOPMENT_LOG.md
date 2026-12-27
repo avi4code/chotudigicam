@@ -110,3 +110,14 @@ These readings indicate two mechanically linked poles, with C and D acting as th
 - Switches are not connected to the ESP32-CAM.
 - No GPIO assignment or switch firmware has been approved. The ESP32-CAM pin budget must be checked against camera, SD_MMC, UART and boot requirements before wiring.
 - Detailed readings are documented in docs/SWITCH_PINOUTS.md.
+
+
+## 2026-12-27 — Phase 3 Wi-Fi gallery firmware prepared
+
+- Added `firmware/phase3_wifi_gallery/phase3_wifi_gallery.ino`.
+- The sketch initializes the camera and mounts the existing microSD card in 1-bit mode, then starts a password-protected Wi-Fi access point and a local HTTP gallery.
+- Browser features: list JPEG files, preview/open photos, and download individual files.
+- The first implementation is read-only: no capture, format, delete, rename or file-write operation is included.
+- Added `docs/PHASE_3_TEST.md` with upload, phone connection and verification steps.
+- Firmware has been committed but has **not** yet been uploaded or tested on hardware. Compilation is also not claimed.
+- The example AP password in source is public; owner must change it before use.
