@@ -6,14 +6,7 @@
 - Recorded the confirmed hardware: AI Thinker ESP32-CAM, OV3660 camera module and FT232RL FTDI adapter.
 - Added the first Phase 1 camera initialization and JPEG capture sketch.
 - Added wiring and test documentation.
-- No hardware test has been reported yet.
-- Upload status: not tested.
-- Camera detection: not tested.
-- JPEG capture: not tested.
-
-### Next action
-
-Owner uploads the Phase 1 sketch manually and shares the complete Serial Monitor output. Do not mark M01 complete until the actual board passes the test.
+- No hardware test had been reported at this point.
 
 ## 2026-12-27 — Phase 1 hardware test: JPEG capture successful
 
@@ -46,10 +39,13 @@ Owner ran the Phase 2 camera-to-microSD sketch with the existing 4GB card and sh
 ```
 [CAPTURE] 320 x 240, 3787 bytes
 [SAVED] /CHOTU00002.JPG (3787 bytes)
+[CAPTURE] Requesting frame...
 [CAPTURE] 320 x 240, 4389 bytes
 [SAVED] /CHOTU00003.JPG (4389 bytes)
+[CAPTURE] Requesting frame...
 [CAPTURE] 320 x 240, 4285 bytes
 [SAVED] /CHOTU00004.JPG (4285 bytes)
+[CAPTURE] Requesting frame...
 [CAPTURE] 320 x 240, 4266 bytes
 [SAVED] /CHOTU00005.JPG (4266 bytes)
 ```
@@ -61,7 +57,41 @@ Owner ran the Phase 2 camera-to-microSD sketch with the existing 4GB card and sh
 - Full card capacity/filesystem diagnostics were not included in the shared excerpt.
 - Existing card files were not intentionally formatted or deleted by the test sketch.
 - M02 camera-to-microSD save objective: **passed based on the four reported successful saves**.
+- The user has no separate SD card reader; the ESP32-CAM's onboard slot is used for writing.
 
-### Next action
+## 2026-12-27 — Display deferred; headless camera direction selected
 
-Plan Phase 3 display/UI hardware only after confirming which display module is available. Do not assume a display model or pinout.
+- User chose to proceed without a display for now.
+- Display, live preview UI and on-device photo browsing are deferred.
+- Initial operation will be headless, with photos saved to microSD.
+- Phone-based photo browsing/download over Wi-Fi is a requested feature and is planned, not implemented or tested.
+
+## 2026-12-27 — Physical switch continuity tests
+
+User tested two six-terminal switches with a multimeter in continuity mode. Terminal labels were assigned as two columns by three rows, viewed from the terminal side:
+
+```
+A  B
+C  D
+E  F
+```
+
+**Toggle switch results**
+- Position 1: C–E and D–F beeped.
+- Position 2: A–C and B–D beeped.
+
+**Slider switch results**
+- Position 1: A–C and B–D beeped.
+- Position 2: C–E and D–F beeped.
+
+These readings indicate two mechanically linked poles, with C and D acting as the common terminals in this tested orientation. Only continuity relationships have been established; terminal orientation should be rechecked against the physical switch before wiring.
+
+### Current state and next actions
+
+- M01 camera capture: passed.
+- M02 microSD photo saving: passed based on reported full-length writes.
+- Wi-Fi phone gallery/download: planned; not implemented.
+- Switch pinouts: continuity-mapped; not connected to ESP32.
+- GPIO assignment: pending a full pin-conflict review for camera, microSD and boot-strapping constraints.
+- Do not connect switches to GPIO until a reviewed wiring plan and safe pin assignment are provided.
+- Battery, charging, enclosure and display remain unconfirmed/deferred.
