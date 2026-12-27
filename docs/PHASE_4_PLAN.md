@@ -48,7 +48,13 @@ The ESP32-CAM pin budget is now the main design constraint. Do not simply move t
 - Next investigate an external input-expander approach or another architecture that does not consume a risky ESP32-CAM pin.
 - No new wiring until a complete pin/interface plan is reviewed.
 
-### M04C — Integrate and test
+### M04C — GPIO4-untouched diagnostic
+- A minimal sketch has been prepared that does not configure GPIO4, initialize camera/Wi-Fi/SD, or read switches.
+- Owner must keep both switches disconnected while testing.
+- Observe whether the onboard white flash LED turns off after this sketch boots.
+- Result pending; this is a diagnostic only, not approval to reuse GPIO4.
+
+### M04D — Integrate and test
 - Combine camera capture, unique microSD filenames, switch handling and Wi-Fi gallery.
 - Wi-Fi mode must be selected reliably and preserve the Phase 3 gallery.
 - Never format the card or intentionally overwrite/delete existing photos.
