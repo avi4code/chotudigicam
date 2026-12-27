@@ -164,3 +164,13 @@ Owner uploaded and ran the Phase 3 Wi-Fi gallery firmware and reported Phase 3 s
 - No switches have been wired and no GPIO has been physically tested.
 - Next: create a GPIO13-only input test sketch, verify switch state reporting, then integrate capture behavior.
 - Detailed staged plan: `docs/PHASE_4_PLAN.md`.
+
+
+## 2026-12-27 — Phase 4A GPIO13 test prepared
+
+- Owner confirmed GPIO13 is physically accessible on the ESP32-CAM header.
+- Added a GPIO13-only maintained-toggle input test sketch and wiring/test instructions.
+- Proposed connection: GPIO13 to toggle terminal C; GND to terminal A; remaining terminals left unconnected.
+- The sketch uses INPUT_PULLUP and debounce, and only reports switch position over Serial.
+- Camera, Wi-Fi and SD are not initialized by this test sketch; no photos or card files are changed.
+- Hardware test is pending owner wiring and manual upload.
