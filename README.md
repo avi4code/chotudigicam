@@ -2,7 +2,7 @@
 
 Retro/Y2K-inspired standalone digital camera using an AI Thinker ESP32-CAM and OV3660.
 
-**Current status:** Camera capture (Phase 1), microSD photo saving (Phase 2), and Wi-Fi photo gallery/transfer (Phase 3) have passed owner-run hardware tests. Both switches have been continuity-tested. The toggle input on GPIO13 passed its isolated hardware test; the slider input on GPIO4 is being tested next.
+**Current status:** Camera capture (Phase 1), microSD photo saving (Phase 2), and Wi-Fi photo gallery/transfer (Phase 3) have passed owner-run hardware tests. Both switches have been continuity-tested. The toggle input on GPIO13 passed its isolated hardware test. GPIO4 was tested for the slider but rejected because the flash LED interacted with the switch and input readings were unreliable.
 
 ## Current product direction
 
@@ -34,7 +34,7 @@ See docs/COMPONENTS.md, docs/HARDWARE_WIRING.md and docs/SWITCH_PINOUTS.md.
 | M02 — Save JPEG photos to microSD | Passed — four successful saves reported |
 | M03 — Wi-Fi phone gallery and downloads | **Passed** — AP and HTTP server started; owner reports gallery/transfer successful |
 | M04A — GPIO13 toggle input test | **Passed** — both positions repeatedly detected |
-| M04B — GPIO4 slider input test | Test sketch and wiring guide added; hardware test pending |
+| M04B — Slider input | GPIO4 candidate rejected; alternate interface needed |
 | M05 — Battery, power management and enclosure | Not started |
 | Optional display/UI | Deferred |
 
