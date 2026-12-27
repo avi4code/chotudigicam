@@ -95,3 +95,18 @@ These readings indicate two mechanically linked poles, with C and D acting as th
 - GPIO assignment: pending a full pin-conflict review for camera, microSD and boot-strapping constraints.
 - Do not connect switches to GPIO until a reviewed wiring plan and safe pin assignment are provided.
 - Battery, charging, enclosure and display remain unconfirmed/deferred.
+
+
+## 2026-12-27 — Display-free direction and Wi-Fi transfer milestone
+
+- User chose to defer the display and proceed with a headless camera prototype.
+- Phone-based photo browsing and download over a camera-hosted Wi-Fi access point is now the next planned feature.
+- This feature is not implemented or tested yet.
+
+## 2026-12-27 — Switch continuity mapping
+
+- User tested the six-terminal toggle and slider switches with a multimeter.
+- Both showed the same DPDT-style contact pattern in the tested orientation: one position connects A–C and B–D; the other connects C–E and D–F.
+- Switches are not connected to the ESP32-CAM.
+- No GPIO assignment or switch firmware has been approved. The ESP32-CAM pin budget must be checked against camera, SD_MMC, UART and boot requirements before wiring.
+- Detailed readings are documented in docs/SWITCH_PINOUTS.md.
