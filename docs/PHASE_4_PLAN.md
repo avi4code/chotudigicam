@@ -13,7 +13,7 @@
 - **M04B / GPIO4 slider candidate: REJECTED.** The onboard flash LED interacted with the input configuration and the input did not reliably report transitions.
 - **M04C / GPIO4-untouched diagnostic: PASSED.** With both switches disconnected and GPIO4 unconfigured, the white flash LED stayed OFF.
 - **M04D / maintained-toggle shutter logic: PASSED (owner-reported 2026-12-27).** Startup while ON did not trigger; OFF armed; each OFF -> ON transition emitted one event; ON -> OFF rearmed; repeated cycles worked.
-- **M04E / camera + SD + shutter integration: NOT STARTED.**
+- **M04E / camera + SD + shutter integration:** firmware and test guide prepared; awaiting owner hardware test.
 - The slider is not integrated. No other GPIO has been approved for it.
 
 ## GPIO review
@@ -59,10 +59,10 @@ Do not assign the slider to another GPIO without checking board routing, boot st
 - This was an isolated logic test; no camera/SD/Wi-Fi was initialized and no photo was saved.
 
 ### M04E — Integrate shutter with camera and SD
-- Combine GPIO13 one-shot logic with OV3660 capture and safe unique microSD filenames.
-- Preserve existing photos; never format, delete or intentionally overwrite.
-- Keep the existing Phase 3 Wi-Fi gallery working.
-- Test repeated shutter cycles, boot with switch in either position, capture errors and SD errors.
+- Combined GPIO13 one-shot logic with OV3660 capture, unique microSD filenames and the Phase 3 read-only phone gallery.
+- Firmware and test guide prepared in `firmware/phase4e_camera_sd_shutter/` and `docs/PHASE_4E_TEST.md`.
+- No formatting or deletion; checks for unused filenames before saving.
+- **Hardware test pending.**
 
 ### M04F — Revisit slider / Wi-Fi mode
 - Keep the Phase 3 phone gallery available.
