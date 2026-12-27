@@ -2,58 +2,33 @@
 
 ## Purpose
 
-Test whether the maintained slider switch can be read on GPIO4 before integrating Wi-Fi mode control.
+Investigate whether the maintained slider switch can be read on GPIO4 before integrating Wi-Fi mode control.
 
-GPIO4 is associated with the AI Thinker ESP32-CAM onboard flash LED. This is an isolated input test only; the test does not initialize the camera, Wi-Fi or microSD and does not access card files.
+GPIO4 is connected to the AI Thinker ESP32-CAM onboard flash LED and is also associated with the microSD interface. This is an isolated input test only; the test does not initialize the camera, Wi-Fi or microSD and does not access card files.
 
-## Important caution
+## Hardware result — 2026-12-27
 
-GPIO4 is not yet approved for permanent use. During this test, the onboard flash LED may glow or behave unexpectedly. If it stays lit, the board resets, becomes unstable, or the pin behaves unexpectedly, disconnect power and report what happened. Do not proceed to integration.
+Owner uploaded the isolated GPIO4 test and reported:
 
-## Wiring — all power disconnected
+- Initial state printed: `[SLIDER] Position 1 / ACTIVE (GPIO4 LOW)`.
+- Moving the slider produced no further Serial state-change messages.
+- The onboard flash LED visibly turned on/off as the slider moved.
+- Owner measured approximately 1.11V between GPIO4 and GND.
+- The slider shared the same GND point used by the USB-to-TTL adapter and the previously successful GPIO13 test.
 
-Use one pole of the slider switch only:
+**Conclusion:** GPIO4 did not pass as a clean digital input in this setup. Its flash-LED connection is visibly interacting with the switch circuit. GPIO4 is rejected for the final slider-control input unless a substantially different hardware design is developed and independently validated. Do not integrate this test wiring into the camera firmware.
 
-| Connection | Destination |
-|---|---|
-| ESP32-CAM GPIO4 | Slider terminal C (common) |
-| ESP32-CAM GND | Slider terminal A |
-| Slider B, D, E, F | Leave unconnected |
+The shared GND is not currently the leading suspect because the GPIO13 test worked using the same reference ground.
 
-This follows the owner's continuity readings:
-- Position 1: A–C and B–D connected.
-- Position 2: C–E and D–F connected.
+## Safety / teardown
 
-The sketch uses INPUT_PULLUP:
-- Position 1: GPIO4 LOW (ACTIVE).
-- Position 2: GPIO4 HIGH (INACTIVE).
+1. Disconnect all power before removing the slider wiring.
+2. Remove the GPIO4-to-terminal-C and GND-to-terminal-A connections.
+3. Do not connect GPIO4 to 5V or 3.3V.
+4. Do not leave the slider connected to GPIO4 during normal camera operation.
 
-Do not connect GPIO4 to 3.3V or 5V for this test. The only external switch connection is between GPIO4 and GND.
+## Result
 
-## Upload and test
+**M04B GPIO4 candidate: NOT PASSED / REJECTED for this wiring arrangement.**
 
-1. Disconnect USB/FTDI and any external power before changing wires.
-2. Keep the already-tested GPIO13 toggle disconnected for this isolated test.
-3. Connect GPIO4 to slider terminal C.
-4. Connect a known-working ESP32-CAM GND (the same GND point used successfully for the GPIO13 test) to slider terminal A.
-5. Leave B, D, E and F unconnected.
-6. Upload `firmware/phase4b_gpio4_slider_test/phase4b_gpio4_slider_test.ino` using the AI Thinker ESP32-CAM board setting.
-7. Remove GPIO0 from GND after upload, then restart in normal boot mode.
-8. Open Serial Monitor at 115200 baud and move the slider several times.
-
-## Expected output
-
-Position 1:
-`[SLIDER] Position 1 / ACTIVE (GPIO4 LOW)`
-
-Position 2:
-`[SLIDER] Position 2 / INACTIVE (GPIO4 HIGH)`
-
-## Report back
-
-Share:
-- The full Serial Monitor output.
-- Whether the onboard flash LED is off, faintly lit, or brightly lit in each slider position.
-- Whether the board stays running without resets.
-
-Do not connect the slider to the final camera firmware yet. GPIO4 must pass this isolated test first.
+The Wi-Fi slider feature remains pending a different input strategy. The ESP32-CAM has very few spare header GPIOs once the camera, SD card and serial programming are accounted for. Review an external input expander or another carefully validated control architecture before wiring anything else.
