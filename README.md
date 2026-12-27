@@ -1,68 +1,60 @@
 # Chotu DigiCam
 
-A retro/Y2K-inspired standalone digital camera built around an AI Thinker ESP32-CAM and an OV3660 image sensor.
+Retro/Y2K-inspired standalone digital camera using an AI Thinker ESP32-CAM and OV3660.
 
-> **Current stage:** Phase 1 — camera bring-up. The hardware has not yet been tested in this repository, so no successful upload or capture is claimed.
+**Current status:** Camera capture (Phase 1) and microSD photo saving (Phase 2) passed owner-run hardware tests. Wi-Fi transfer is next. Both switches have been continuity-tested but are not wired.
 
-## Project goal
+## Current product direction
 
-Build a compact, battery-powered digital camera with:
-- Photo capture and microSD storage
-- A small display for live preview and photo playback
-- Physical camera controls
-- A playful retro/Y2K-inspired interface
-- A compact enclosure
+The first prototype is display-free:
+- Capture JPEG photos and save them to the existing 4GB microSD card.
+- Add a password-protected ESP32-CAM Wi-Fi access point and a phone-browser gallery for browsing/downloading photos.
+- Add physical switch controls after safe GPIO mapping.
+- Add battery power and a compact enclosure after core features are stable.
 
-## Hardware confirmed so far
+A display and retro on-device UI are deferred optional features.
+
+## Confirmed hardware
 
 - AI Thinker ESP32-CAM
 - OV3660 camera module
 - FT232RL FTDI USB-to-TTL adapter
+- 4GB microSD card, tested for photo writes
+- Six-terminal toggle switch, continuity-tested but not wired
+- Six-terminal slider switch, continuity-tested but not wired
+- Multimeter
 
-Other parts (display, microSD card, buttons, battery and power circuitry) are **not yet confirmed**. We will choose them after the first camera test.
+See docs/COMPONENTS.md, docs/HARDWARE_WIRING.md and docs/SWITCH_PINOUTS.md.
 
-## Development approach
+## Milestone status
 
-We are building and testing one phase at a time:
+| Milestone | Status |
+|---|---|
+| M01 — Camera initialization and JPEG capture | Passed — repeated 320 × 240 captures |
+| M02 — Save JPEG photos to microSD | Passed — four successful saves reported |
+| M03 — Wi-Fi phone gallery and downloads | Planned; not implemented or tested |
+| M04 — Physical switch controls | Continuity mapped; GPIO mapping, wiring and firmware pending |
+| M05 — Battery, power management and enclosure | Not started |
+| Optional display/UI | Deferred |
 
-1. **Camera bring-up:** initialize the OV3660, capture a JPEG frame and print diagnostics over Serial.
-2. **Storage:** initialize microSD and save captured JPEG files.
-3. **Interface:** add the display, live preview, photo playback and physical controls.
-4. **Standalone build:** integrate battery power, enclosure and final reliability checks.
+See docs/DEVELOPMENT_LOG.md for test evidence and docs/PROJECT_PLAN.md for milestones.
 
-Do not move to the next phase until the current phase's acceptance checks pass on the actual hardware.
+## Firmware sketches
 
-## First test
+- firmware/phase1_camera_test/phase1_camera_test.ino — camera capture test.
+- firmware/phase2_sd_test/phase2_sd_test.ino — camera-to-microSD save test.
 
-Open `firmware/phase1_camera_test/phase1_camera_test.ino` in Arduino IDE.
+Phase 2 used SD_MMC 1-bit mode and unique filenames. Four files were saved as CHOTU00002.JPG through CHOTU00005.JPG. The card was not intentionally formatted and existing files were not intentionally deleted. Opening the saved photos on another device has not yet been verified.
 
-- Board: **AI Thinker ESP32-CAM**
-- Serial Monitor: **115200 baud**
-- Upload wiring and power precautions: [Hardware wiring](docs/HARDWARE_WIRING.md)
-- Test procedure and expected output: [Phase 1 test](docs/PHASE_1_TEST.md)
+## Development workflow
 
-The sketch uses the ESP32 Arduino core's `esp_camera.h` driver. Espressif lists OV3660 as a supported sensor, but this exact camera module still needs to be verified on our board. See the [official esp32-camera driver](https://github.com/espressif/esp32-camera).
+Firmware is supplied as source code. The owner manually opens and uploads sketches in the already-installed Arduino IDE. This repository does not install, move, configure or modify the IDE or board packages; firmware is not compiled or uploaded on the owner's behalf.
 
-## Repository layout
+## Electrical precautions
 
-```
-firmware/
-  phase1_camera_test/
-    phase1_camera_test.ino
-docs/
-  COMPONENTS.md
-  DEVELOPMENT_LOG.md
-  HARDWARE_WIRING.md
-  PHASE_1_TEST.md
-  PROJECT_PLAN.md
-```
-
-## Important
-
-- Arduino IDE and its installed board packages are managed manually by the project owner. This repository does not install, move or modify them.
-- Firmware is supplied as source code. Uploading and physical testing are done manually by the project owner.
-- Never connect or disconnect the camera ribbon cable while the board is powered.
-- Use a stable regulated 5V supply for the ESP32-CAM. Do not assume the FTDI adapter's 5V output can power the camera reliably.
-- ESP32 GPIOs use 3.3V logic. Do not apply 5V logic to UART or GPIO pins.
-
-See [Project plan](docs/PROJECT_PLAN.md) for milestones and [Development log](docs/DEVELOPMENT_LOG.md) for test results.
+- Use a stable regulated 5V supply for the ESP32-CAM; do not assume the FTDI adapter's 5V output can provide sufficient current.
+- ESP32 GPIO/UART signals are 3.3V logic. Never apply 5V logic to ESP32 pins.
+- FTDI TXD -> ESP32-CAM U0R; FTDI RXD -> U0T; connect GND.
+- GPIO0 is connected to GND only for upload mode; remove that connection for normal boot.
+- Never connect or disconnect the camera ribbon while powered.
+- Do not format the existing microSD card or intentionally overwrite its files.
