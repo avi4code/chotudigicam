@@ -12,6 +12,7 @@ Intended controls:
 
 - **M04A / GPIO13 toggle input test: PASSED.** Both positions were repeatedly detected in the isolated test.
 - **M04B / GPIO4 slider input test: NOT PASSED.** The LED changed with slider movement, GPIO4 measured approximately 1.11V, and no further Serial state transitions were printed. GPIO4 is rejected for this wiring arrangement.
+- **M04C / GPIO4-untouched diagnostic: PASSED.** With both switches disconnected and a sketch that does not configure GPIO4, the white flash LED stayed OFF and Serial heartbeat continued. The earlier LED-on state was associated with the Phase 4B GPIO4 input configuration; no hardware damage is established.
 - Neither switch is integrated into the camera/Wi-Fi application.
 
 ## GPIO review
@@ -49,10 +50,8 @@ The ESP32-CAM pin budget is now the main design constraint. Do not simply move t
 - No new wiring until a complete pin/interface plan is reviewed.
 
 ### M04C — GPIO4-untouched diagnostic
-- A minimal sketch has been prepared that does not configure GPIO4, initialize camera/Wi-Fi/SD, or read switches.
-- Owner must keep both switches disconnected while testing.
-- Observe whether the onboard white flash LED turns off after this sketch boots.
-- Result pending; this is a diagnostic only, not approval to reuse GPIO4.
+- **Passed 2026-12-27.** With both switches disconnected, the minimal sketch left GPIO4 untouched; the white flash LED stayed OFF and Serial heartbeat continued.
+- This confirms normal LED-off behaviour with GPIO4 unconfigured. It does not validate GPIO4 as a switch input.
 
 ### M04D — Integrate and test
 - Combine camera capture, unique microSD filenames, switch handling and Wi-Fi gallery.
