@@ -152,3 +152,15 @@ Owner uploaded and ran the Phase 3 Wi-Fi gallery firmware and reported Phase 3 s
 - Owner reported Phase 3 successful and supplied three 320 × 240 camera JPEG images as evidence of the photo-transfer test.
 - The sketch is read-only; it does not format, delete, rename or write to the card.
 - M03 Wi-Fi gallery objective: **PASSED (owner-reported hardware test)**.
+
+
+## 2026-12-27 — Phase 4 started: physical control planning
+
+- Defined intended control roles: toggle switch for shutter; slider switch for Wi-Fi mode.
+- Reviewed GPIO availability against the Phase 3 SD_MMC 1-bit configuration.
+- GPIO13 identified as the first candidate for a single shutter input because SD DATA3 is unused in 1-bit mode.
+- GPIO4 may be a second input candidate because SD DATA1 is unused in 1-bit mode, but it also drives the onboard flash LED.
+- GPIO12 is avoided because it is a boot-strapping pin; GPIO16 is avoided because it may be used by PSRAM; GPIO0 remains camera XCLK/boot mode; GPIO1/3 remain UART.
+- No switches have been wired and no GPIO has been physically tested.
+- Next: create a GPIO13-only input test sketch, verify switch state reporting, then integrate capture behavior.
+- Detailed staged plan: `docs/PHASE_4_PLAN.md`.
