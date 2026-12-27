@@ -33,9 +33,10 @@ The current camera and SD_MMC configuration leaves very few safe GPIOs:
 - GPIO1 and GPIO3 are used for Serial/UART diagnostics and programming.
 - GPIO0 is also a boot-strapping pin and camera XCLK.
 - GPIO2 and GPIO12 have boot-strapping considerations; GPIO4 is associated with the flash LED; GPIO16 may be used by PSRAM depending on the board.
-- GPIO13 may be available in the current 1-bit SD configuration, but it must be verified against the exact board and firmware before use.
+- GPIO13 has passed an isolated maintained-toggle input test with INPUT_PULLUP. The switch is not yet integrated with photo capture.
+- GPIO4 is only a candidate for an isolated slider-input test. Its flash LED connection must be considered; it is not yet approved for permanent use.
 
-**No switch GPIO assignment has been approved. Do not wire the switches yet.** A second independent input may require a different interaction design or an external input expander.
+**Do not wire the slider to GPIO4 until following the Phase 4B test instructions.** A second independent input may require a different interaction design or an external input expander if GPIO4 proves unsuitable.
 
 ## Arduino IDE
 
