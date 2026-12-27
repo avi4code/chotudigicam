@@ -33,11 +33,11 @@ See docs/COMPONENTS.md, docs/HARDWARE_WIRING.md and docs/SWITCH_PINOUTS.md.
 | M01 — Camera initialization and JPEG capture | Passed — repeated 320 × 240 captures |
 | M02 — Save JPEG photos to microSD | Passed — four successful saves reported |
 | M03 — Wi-Fi phone gallery and downloads | **Passed** — AP and HTTP server started; owner reports gallery/transfer successful |
-| M04 — Physical switch controls | Continuity mapped; GPIO mapping, wiring and firmware pending |
+| M04 — Physical switch controls | Planning/GPIO review; no switches wired yet |
 | M05 — Battery, power management and enclosure | Not started |
 | Optional display/UI | Deferred |
 
-See docs/DEVELOPMENT_LOG.md for test evidence and docs/PROJECT_PLAN.md for milestones.
+See docs/DEVELOPMENT_LOG.md for test evidence, docs/PROJECT_PLAN.md for milestones, and docs/PHASE_4_PLAN.md for the control plan.
 
 ## Firmware sketches
 
