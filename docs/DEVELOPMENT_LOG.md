@@ -218,3 +218,13 @@ Owner uploaded the Phase 4D isolated logic test and reported the expected Serial
 - M04D / Phase 4D: **PASSED (owner-reported hardware test)**.
 - This was still an isolated logic test; camera, Wi-Fi and SD were not initialized and no photo was saved.
 - Next milestone: integrate GPIO13 shutter events with OV3660 capture, unique microSD filenames and the existing Phase 3 Wi-Fi gallery.
+
+
+## 2026-12-27 — Phase 4E integrated firmware prepared
+
+- Added an integrated sketch combining the tested GPIO13 maintained-toggle one-shot logic with OV3660 JPEG capture, microSD saving and the Phase 3 phone-browser gallery.
+- OFF -> ON requests one capture; ON -> OFF rearms. If the switch is ON at startup, no photo is taken until it is moved OFF.
+- The metal slider remains disconnected.
+- The sketch uses SD_MMC 1-bit mode, does not format/delete files, and scans for an unused CHOTUxxxxx.JPG filename before writing.
+- Added Phase 4E test instructions, including Wi-Fi gallery verification and stop/report conditions.
+- Firmware has been committed but not compiled or uploaded by the assistant. Owner hardware test is pending.
