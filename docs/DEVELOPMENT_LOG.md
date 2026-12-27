@@ -86,44 +86,7 @@ E  F
 
 These readings indicate two mechanically linked poles, with C and D acting as the common terminals in this tested orientation. Only continuity relationships have been established; terminal orientation should be rechecked against the physical switch before wiring.
 
-### Current state and next actions
-
-- M01 camera capture: passed.
-- M02 microSD photo saving: passed based on reported full-length writes.
-- Wi-Fi phone gallery/download: planned; not implemented.
-- Switch pinouts: continuity-mapped; not connected to ESP32.
-- GPIO assignment: pending a full pin-conflict review for camera, microSD and boot-strapping constraints.
-- Do not connect switches to GPIO until a reviewed wiring plan and safe pin assignment are provided.
-- Battery, charging, enclosure and display remain unconfirmed/deferred.
-
-
-## 2026-12-27 — Display-free direction and Wi-Fi transfer milestone
-
-- User chose to defer the display and proceed with a headless camera prototype.
-- Phone-based photo browsing and download over a camera-hosted Wi-Fi access point is now the next planned feature.
-- This feature is not implemented or tested yet.
-
-## 2026-12-27 — Switch continuity mapping
-
-- User tested the six-terminal toggle and slider switches with a multimeter.
-- Both showed the same DPDT-style contact pattern in the tested orientation: one position connects A–C and B–D; the other connects C–E and D–F.
-- Switches are not connected to the ESP32-CAM.
-- No GPIO assignment or switch firmware has been approved. The ESP32-CAM pin budget must be checked against camera, SD_MMC, UART and boot requirements before wiring.
-- Detailed readings are documented in docs/SWITCH_PINOUTS.md.
-
-
-## 2026-12-27 — Phase 3 Wi-Fi gallery firmware prepared
-
-- Added `firmware/phase3_wifi_gallery/phase3_wifi_gallery.ino`.
-- The sketch initializes the camera and mounts the existing microSD card in 1-bit mode, then starts a password-protected Wi-Fi access point and a local HTTP gallery.
-- Browser features: list JPEG files, preview/open photos, and download individual files.
-- The first implementation is read-only: no capture, format, delete, rename or file-write operation is included.
-- Added `docs/PHASE_3_TEST.md` with upload, phone connection and verification steps.
-- Firmware has been committed but has **not** yet been uploaded or tested on hardware. Compilation is also not claimed.
-- The example AP password in source is public; owner must change it before use.
-
-
-## 2026-12-27 — Phase 3 hardware test: Wi-Fi gallery successful
+## 2026-12-27 — Phase 3 Wi-Fi gallery hardware test: successful
 
 Owner uploaded and ran the Phase 3 Wi-Fi gallery firmware and reported Phase 3 successful. Serial Monitor output:
 
@@ -141,36 +104,36 @@ Owner uploaded and ran the Phase 3 Wi-Fi gallery firmware and reported Phase 3 s
 ```
 
 - Camera sensor PID reported: `0x3660` (OV3660).
-- Camera initialization: successful.
-- microSD mount in 1-bit mode: successful.
-- Reported card capacity: 3781 MB.
-- Reported used space: 166 MB.
-- Wi-Fi access point: started successfully.
-- SSID: `CHOTUDIGICAM`.
-- Access point IP: `192.168.4.1`.
-- HTTP server: started on port 80.
-- Owner reported Phase 3 successful and supplied three 320 × 240 camera JPEG images as evidence of the photo-transfer test.
-- The sketch is read-only; it does not format, delete, rename or write to the card.
+- Camera initialization and SD_MMC 1-bit mount: successful.
+- Reported card capacity: 3781 MB; used: 166 MB.
+- Wi-Fi AP and HTTP server started; IP: `192.168.4.1`.
+- Owner reported successful phone gallery/download use and supplied three 320 × 240 camera JPEG images.
 - M03 Wi-Fi gallery objective: **PASSED (owner-reported hardware test)**.
 
+## 2026-12-27 — Phase 4A GPIO13 switch input: PASSED
 
-## 2026-12-27 — Phase 4 started: physical control planning
+- Owner wired the maintained toggle switch using GPIO13 to terminal C and GND to terminal A.
+- The first test attempt appeared stuck because the chosen GND point/probe contact did not provide a working reference.
+- Reusing the GND connection shared with the USB-to-TTL adapter resolved the issue.
+- Owner then reported repeated alternating Serial Monitor messages:
 
-- Defined intended control roles: toggle switch for shutter; slider switch for Wi-Fi mode.
-- Reviewed GPIO availability against the Phase 3 SD_MMC 1-bit configuration.
-- GPIO13 identified as the first candidate for a single shutter input because SD DATA3 is unused in 1-bit mode.
-- GPIO4 may be a second input candidate because SD DATA1 is unused in 1-bit mode, but it also drives the onboard flash LED.
-- GPIO12 is avoided because it is a boot-strapping pin; GPIO16 is avoided because it may be used by PSRAM; GPIO0 remains camera XCLK/boot mode; GPIO1/3 remain UART.
-- No switches have been wired and no GPIO has been physically tested.
-- Next: create a GPIO13-only input test sketch, verify switch state reporting, then integrate capture behavior.
-- Detailed staged plan: `docs/PHASE_4_PLAN.md`.
+```
+[SWITCH] Position 1 / INACTIVE (GPIO13 HIGH)
+[SWITCH] Position 2 / ACTIVE (GPIO13 LOW)
+[SWITCH] Position 1 / INACTIVE (GPIO13 HIGH)
+[SWITCH] Position 2 / ACTIVE (GPIO13 LOW)
+[SWITCH] Position 1 / INACTIVE (GPIO13 HIGH)
+```
 
+- GPIO13 input and both maintained switch positions: **verified**.
+- This was an isolated input test only; camera capture was not triggered.
+- M04A / Phase 4A: **PASSED (owner-reported hardware test)**.
 
-## 2026-12-27 — Phase 4A GPIO13 test prepared
+## 2026-12-27 — Phase 4B started: slider GPIO test preparation
 
-- Owner confirmed GPIO13 is physically accessible on the ESP32-CAM header.
-- Added a GPIO13-only maintained-toggle input test sketch and wiring/test instructions.
-- Proposed connection: GPIO13 to toggle terminal C; GND to terminal A; remaining terminals left unconnected.
-- The sketch uses INPUT_PULLUP and debounce, and only reports switch position over Serial.
-- Camera, Wi-Fi and SD are not initialized by this test sketch; no photos or card files are changed.
-- Hardware test is pending owner wiring and manual upload.
+- GPIO4 selected only as the next candidate for an isolated slider input test.
+- GPIO4 is not used by SD_MMC in the current 1-bit mode, but is connected to the onboard flash LED.
+- The slider has the same measured DPDT contact pattern as the toggle: Position 1 connects A–C and B–D; Position 2 connects C–E and D–F.
+- A dedicated GPIO4-only test sketch and wiring instructions are being added.
+- No slider wiring or GPIO4 hardware test has been reported yet.
+- Do not treat GPIO4 as approved for final integration until its behavior is confirmed on the user's board.
