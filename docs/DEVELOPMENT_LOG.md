@@ -156,3 +156,12 @@ Conclusion:
 - The shared ground is not the leading suspect because GPIO13 worked with the same reference.
 - Slider wiring should be removed with all power disconnected.
 - Next step: investigate an external input expander or another reviewed interface strategy; do not try another GPIO without a full pin/boot/camera/SD audit.
+
+
+## 2026-12-27 — Phase 4C GPIO4-untouched diagnostic prepared
+
+- Added a separate minimal diagnostic sketch that starts Serial at 115200 baud and prints a two-second heartbeat.
+- The sketch intentionally does not configure or write GPIO4 and does not initialize the camera, Wi-Fi or microSD.
+- Owner confirmed the white flash LED remained continuously on after removing the slider wiring, while the ESP32-CAM continued booting and printing the Phase 4B test banner.
+- Next test: owner manually uploads Phase 4C with both switches disconnected and observes the white flash LED.
+- This diagnostic has not yet been run; no hardware conclusion is recorded.
