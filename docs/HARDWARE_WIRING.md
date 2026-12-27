@@ -1,11 +1,6 @@
-# Hardware wiring
+# Hardware wiring and pin constraints
 
-## Tested Phase 1 programming connection
-
-Parts:
-- AI Thinker ESP32-CAM
-- FT232RL FTDI USB-to-TTL adapter
-- OV3660 camera module connected to the ESP32-CAM camera socket
+## Current programming connection
 
 | FTDI adapter | ESP32-CAM |
 |---|---|
@@ -14,45 +9,37 @@ Parts:
 | GND | GND |
 | Regulated 5V supply | 5V pin |
 
-**Power note:** The ESP32-CAM can draw significant current, especially while the camera is active. Do not assume the FTDI adapter's onboard 5V output is adequate. Use a stable regulated 5V supply suitable for the board. If the board is powered from a separate 5V source, connect that supply's ground to FTDI GND so UART has a common reference.
+Use a stable regulated 5V supply suitable for the ESP32-CAM. Do not assume the FTDI adapter's 5V output can power the camera reliably. If a separate supply powers the board, share ground with the FTDI adapter.
 
-**Logic-level note:** ESP32 UART/GPIO signals are 3.3V logic. Confirm the FTDI adapter's UART logic level is 3.3V. Its selectable VCC/power output is separate from UART logic level. Never feed 5V logic into ESP32 pins.
+ESP32 UART/GPIO signals are 3.3V logic. Confirm the FTDI UART logic level is 3.3V; its VCC power selection is separate. Never apply 5V logic to ESP32 pins.
 
 ## Upload mode
 
 1. Disconnect power before changing wiring.
 2. Connect GPIO0 to GND.
-3. Connect the FTDI UART and power wiring.
-4. Apply power and upload from the already-installed Arduino IDE.
-5. After upload completes, disconnect power.
-6. Remove the GPIO0-to-GND connection.
-7. Reapply power or reset the board for normal boot.
+3. Connect UART, ground and suitable power.
+4. Upload using the already-installed Arduino IDE.
+5. Disconnect power, remove GPIO0-to-GND, then power/reset for normal boot.
 
-The user manually uploads firmware. Do not install, move, configure or modify their Arduino IDE or board packages.
+## Camera
 
-## Camera module
+The OV3660 ribbon must be seated and its locking tab secured. Never connect, disconnect or adjust it while powered.
 
-The OV3660 ribbon must be fully and correctly seated in the camera connector, with its locking tab secured. Never insert, remove or adjust the ribbon while the board is powered.
+## Pin-planning constraints for future controls
 
-## microSD
+The current camera and SD_MMC configuration leaves very few safe GPIOs:
+- Camera signals occupy multiple GPIOs, including GPIO0, 5, 18, 19, 21, 22, 23, 25, 26, 27 and 32, plus input-only camera data pins.
+- SD_MMC 1-bit mode uses GPIO14 (CLK), GPIO15 (CMD) and GPIO2 (D0).
+- GPIO1 and GPIO3 are used for Serial/UART diagnostics and programming.
+- GPIO0 is also a boot-strapping pin and camera XCLK.
+- GPIO2 and GPIO12 have boot-strapping considerations; GPIO4 is associated with the flash LED; GPIO16 may be used by PSRAM depending on the board.
+- GPIO13 may be available in the current 1-bit SD configuration, but it must be verified against the exact board and firmware before use.
 
-- Existing 4GB microSD card is inserted into the ESP32-CAM onboard slot.
-- Phase 2 firmware mounted it in 1-bit mode and saved JPEG files successfully.
-- The card contains files the user wants to preserve.
-- Do not format the card or intentionally overwrite/delete existing files.
-- No separate SD reader is required to save files through the ESP32-CAM.
+**No switch GPIO assignment has been approved. Do not wire the switches yet.** A second independent input may require a different interaction design or an external input expander.
 
-## Switches — continuity results only
+## Arduino IDE
 
-Two six-terminal switches were tested with a multimeter. The terminal-side label convention and results are recorded in `SWITCH_PINOUTS.md`.
-
-**Important:** Neither switch is connected to the ESP32 yet. No GPIO has been assigned. Do not connect switch terminals to 5V. A full GPIO conflict review is required before wiring because camera, microSD and boot-strapping pins constrain the available pins.
-
-## Arduino IDE settings
-
-- Board: **AI Thinker ESP32-CAM**
-- Upload speed: start with **115200** if higher speeds are unreliable
-- Port: the COM port assigned to the FTDI adapter (the user previously succeeded on COM3; port assignment can change)
-- Serial Monitor: **115200 baud**
-
-Menu wording can vary between ESP32 Arduino core versions. Do not change the user's installed IDE or board package as a troubleshooting shortcut.
+Use the already-installed Arduino IDE and board package; this project does not install, move, configure or modify them.
+- Board: AI Thinker ESP32-CAM
+- Upload speed: start at 115200 if higher speeds are unreliable
+- Serial Monitor: 115200 baud
