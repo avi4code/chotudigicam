@@ -43,10 +43,9 @@ The running line repeats approximately every two seconds.
 
 ## Record the result
 
-- Does the white flash LED turn off after this sketch starts?
-- Does it remain continuously on?
-- Does it briefly light during reset and then turn off?
-- Does Serial output continue normally?
+**Owner-reported result — 2026-12-27: PASSED.** With both switches disconnected, the white flash LED stayed OFF and the Serial heartbeat continued normally.
+
+This indicates the earlier continuously-on LED behaviour was associated with the Phase 4B firmware configuring GPIO4 as an input with pull-up. It does not prove hardware damage. GPIO4 remains rejected for the current slider arrangement.
 
 Do not reconnect the slider to GPIO4 during this diagnostic. This test is not proof that GPIO4 is suitable as a switch input; GPIO4 remains rejected for the current slider arrangement.
 
