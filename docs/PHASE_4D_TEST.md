@@ -48,4 +48,13 @@ If the switch is ON at startup, the sketch must not emit a shutter event until i
 
 ## Result
 
-Pending owner hardware test.
+**PASSED — owner-reported 2026-12-27.**
+
+The owner reported:
+- Toggle was ON at startup; no photo event was generated.
+- Moving OFF armed the shutter.
+- Each OFF -> ON transition generated exactly one shutter event.
+- Returning ON -> OFF rearmed the shutter.
+- Multiple repeated cycles worked as expected.
+
+This verifies the isolated one-shot switch logic only. Camera capture and microSD saving are not yet integrated.
