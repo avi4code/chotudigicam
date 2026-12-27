@@ -2,7 +2,7 @@
 
 Retro/Y2K-inspired standalone digital camera using an AI Thinker ESP32-CAM and OV3660.
 
-**Current status:** Camera capture (Phase 1) and microSD photo saving (Phase 2) passed owner-run hardware tests. Wi-Fi transfer is next. Both switches have been continuity-tested but are not wired.
+**Current status:** Camera capture (Phase 1), microSD photo saving (Phase 2), and Wi-Fi photo gallery/transfer (Phase 3) have passed owner-run hardware tests. Both switches have been continuity-tested but are not wired.
 
 ## Current product direction
 
@@ -32,7 +32,7 @@ See docs/COMPONENTS.md, docs/HARDWARE_WIRING.md and docs/SWITCH_PINOUTS.md.
 |---|---|
 | M01 — Camera initialization and JPEG capture | Passed — repeated 320 × 240 captures |
 | M02 — Save JPEG photos to microSD | Passed — four successful saves reported |
-| M03 — Wi-Fi phone gallery and downloads | Planned; not implemented or tested |
+| M03 — Wi-Fi phone gallery and downloads | **Passed** — AP and HTTP server started; owner reports gallery/transfer successful |
 | M04 — Physical switch controls | Continuity mapped; GPIO mapping, wiring and firmware pending |
 | M05 — Battery, power management and enclosure | Not started |
 | Optional display/UI | Deferred |
@@ -42,7 +42,7 @@ See docs/DEVELOPMENT_LOG.md for test evidence and docs/PROJECT_PLAN.md for miles
 ## Firmware sketches
 
 - firmware/phase1_camera_test/phase1_camera_test.ino — camera capture test.
-- firmware/phase2_sd_test/phase2_sd_test.ino — camera-to-microSD save test.
+- firmware/phase2_sd_test/phase2_sd_test.ino — camera-to-microSD save test.\n- firmware/phase3_wifi_gallery/phase3_wifi_gallery.ino — read-only Wi-Fi photo gallery.
 
 Phase 2 used SD_MMC 1-bit mode and unique filenames. Four files were saved as CHOTU00002.JPG through CHOTU00005.JPG. The card was not intentionally formatted and existing files were not intentionally deleted. Opening the saved photos on another device has not yet been verified.
 
