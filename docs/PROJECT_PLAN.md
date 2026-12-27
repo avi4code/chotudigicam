@@ -24,7 +24,7 @@ Mount the existing card without formatting and save JPEGs under unused filenames
 
 ### M03 — Wi-Fi photo transfer
 Create a password-protected ESP32-CAM access point. A phone connects directly (no internet required) and uses a browser gallery to preview/list and download JPEGs.
-**Status: PLANNED.** No Wi-Fi firmware has been written or tested.
+**Status: FIRMWARE WRITTEN; HARDWARE TEST PENDING.** A read-only AP + browser gallery sketch has been added at `firmware/phase3_wifi_gallery/phase3_wifi_gallery.ino`. It has not yet been uploaded or tested on the camera.
 
 ### M04 — Physical controls
 Use the tested toggle and slider switches only after confirming orientation and reviewing GPIO constraints. Implement state-change handling and preserve unique filenames.
