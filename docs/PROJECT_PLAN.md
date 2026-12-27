@@ -28,7 +28,7 @@ Create a password-protected ESP32-CAM access point. A phone connects directly (n
 
 ### M04 — Physical controls
 Use the tested toggle and slider switches only after confirming orientation and reviewing GPIO constraints. Implement state-change handling and preserve unique filenames.
-**Status: CONTINUITY TESTED ONLY.** Switches are not wired; GPIO assignment and firmware are pending.
+**Status: PLANNING / GPIO REVIEW.** Switches are continuity-tested but not wired. GPIO13 is the first candidate for a shutter input; GPIO4 may be considered for Wi-Fi mode with an onboard flash LED caveat. See `docs/PHASE_4_PLAN.md`.
 
 ### M05 — Standalone integration
 Choose suitable battery/power regulation/charging, measure runtime, design enclosure and test reliability.
