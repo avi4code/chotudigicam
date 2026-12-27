@@ -2,7 +2,7 @@
 
 Retro/Y2K-inspired standalone digital camera using an AI Thinker ESP32-CAM and OV3660.
 
-**Current status:** Camera capture (Phase 1), microSD photo saving (Phase 2), and Wi-Fi photo gallery/transfer (Phase 3) have passed owner-run hardware tests. Both switches have been continuity-tested but are not wired.
+**Current status:** Camera capture (Phase 1), microSD photo saving (Phase 2), and Wi-Fi photo gallery/transfer (Phase 3) have passed owner-run hardware tests. Both switches have been continuity-tested. The toggle input on GPIO13 passed its isolated hardware test; the slider input on GPIO4 is being tested next.
 
 ## Current product direction
 
@@ -33,7 +33,8 @@ See docs/COMPONENTS.md, docs/HARDWARE_WIRING.md and docs/SWITCH_PINOUTS.md.
 | M01 — Camera initialization and JPEG capture | Passed — repeated 320 × 240 captures |
 | M02 — Save JPEG photos to microSD | Passed — four successful saves reported |
 | M03 — Wi-Fi phone gallery and downloads | **Passed** — AP and HTTP server started; owner reports gallery/transfer successful |
-| M04 — Physical switch controls | Phase 4A GPIO13 switch-input test prepared; awaiting hardware test |
+| M04A — GPIO13 toggle input test | **Passed** — both positions repeatedly detected |
+| M04B — GPIO4 slider input test | Test sketch and wiring guide added; hardware test pending |
 | M05 — Battery, power management and enclosure | Not started |
 | Optional display/UI | Deferred |
 
@@ -46,7 +47,7 @@ See docs/DEVELOPMENT_LOG.md for test evidence, docs/PROJECT_PLAN.md for mileston
 
 Phase 2 used SD_MMC 1-bit mode and unique filenames. Four files were saved as CHOTU00002.JPG through CHOTU00005.JPG. The card was not intentionally formatted and existing files were not intentionally deleted. Opening the saved photos on another device has not yet been verified.
 
-## Development workflow
+See [docs/PHASE_4A_TEST.md](docs/PHASE_4A_TEST.md) and [docs/PHASE_4B_TEST.md](docs/PHASE_4B_TEST.md) for switch test records and instructions.\n\n## Development workflow
 
 Firmware is supplied as source code. The owner manually opens and uploads sketches in the already-installed Arduino IDE. This repository does not install, move, configure or modify the IDE or board packages; firmware is not compiled or uploaded on the owner's behalf.
 
