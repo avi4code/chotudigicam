@@ -32,3 +32,12 @@ The shared GND is not currently the leading suspect because the GPIO13 test work
 **M04B GPIO4 candidate: NOT PASSED / REJECTED for this wiring arrangement.**
 
 The Wi-Fi slider feature remains pending a different input strategy. The ESP32-CAM has very few spare header GPIOs once the camera, SD card and serial programming are accounted for. Review an external input expander or another carefully validated control architecture before wiring anything else.
+
+
+## Follow-up diagnostic — 2026-12-27
+
+After removing all slider wiring from GPIO4, the owner reported that the white flash LED stayed continuously ON while the Phase 4B test firmware was still running. The ESP32-CAM booted and Serial output continued normally.
+
+The owner then uploaded the separate Phase 4C sketch, with both switches disconnected. The sketch did not configure GPIO4. The owner confirmed the white flash LED stayed OFF and the Serial heartbeat continued.
+
+This supports the conclusion that the LED-on state was caused by the Phase 4B GPIO4 input configuration interacting with the onboard LED circuit. It does not establish hardware damage, and it does not make GPIO4 a suitable slider input. Keep GPIO4 unused for the current control design.
