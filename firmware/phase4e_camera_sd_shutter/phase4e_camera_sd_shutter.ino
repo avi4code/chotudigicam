@@ -435,8 +435,10 @@ void setup() {
 }
 
 void loop() {
-  if (cameraReady && sdReady && wifiReady) {
-    server.handleClient();
+  if (cameraReady && sdReady) {
+    if (wifiReady) {
+      server.handleClient();
+    }
     updateShutterSwitch();
   }
   delay(2);
