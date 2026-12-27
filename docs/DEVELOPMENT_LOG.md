@@ -183,3 +183,14 @@ Conclusion:
 - The earlier continuously-on LED behaviour was associated with the Phase 4B firmware configuration of GPIO4 as an input with pull-up; this supports a firmware/pin-configuration interaction, not a confirmed hardware fault.
 - This does not make GPIO4 suitable for the slider. GPIO4 remains rejected for the current slider wiring.
 - Both switches remain disconnected pending a reviewed control design.
+
+
+## 2026-12-27 — Phase 4D maintained-toggle shutter design
+
+- Owner confirmed the maintained-toggle shutter behavior is acceptable because a momentary pushbutton is currently unavailable.
+- OFF -> ON produces one shutter event; ON -> OFF rearms; the next OFF -> ON produces the next event.
+- If the toggle is ON at startup, firmware must not trigger a photo; the user must move it OFF before the shutter is armed.
+- GPIO13 remains selected based on the successful Phase 4A isolated input test.
+- Metal slider remains disconnected and unassigned; GPIO4 remains rejected.
+- Added isolated Phase 4D logic-test sketch and instructions. The test does not initialize camera, Wi-Fi or SD and does not capture photos.
+- M04D hardware test: pending owner test.
