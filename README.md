@@ -35,6 +35,7 @@ See docs/COMPONENTS.md, docs/HARDWARE_WIRING.md and docs/SWITCH_PINOUTS.md.
 | M03 — Wi-Fi phone gallery and downloads | **Passed** — AP and HTTP server started; owner reports gallery/transfer successful |
 | M04A — GPIO13 toggle input test | **Passed** — both positions repeatedly detected |
 | M04B — Slider input | GPIO4 candidate rejected; alternate interface needed |
+| M04C — GPIO4-untouched diagnostic | **Passed** — flash LED stayed OFF; Serial heartbeat continued |
 | M05 — Battery, power management and enclosure | Not started |
 | Optional display/UI | Deferred |
 
