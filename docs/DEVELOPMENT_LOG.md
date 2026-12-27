@@ -121,3 +121,34 @@ These readings indicate two mechanically linked poles, with C and D acting as th
 - Added `docs/PHASE_3_TEST.md` with upload, phone connection and verification steps.
 - Firmware has been committed but has **not** yet been uploaded or tested on hardware. Compilation is also not claimed.
 - The example AP password in source is public; owner must change it before use.
+
+
+## 2026-12-27 — Phase 3 hardware test: Wi-Fi gallery successful
+
+Owner uploaded and ran the Phase 3 Wi-Fi gallery firmware and reported Phase 3 successful. Serial Monitor output:
+
+```
+[CAM] Sensor PID: 0x3660
+[CAM] Ready.
+[SD] Mounting in 1-bit mode; read-only web service.
+[SD] Capacity: 3781 MB
+[SD] Used: 166 MB
+[SD] Mounted.
+[WIFI] Access point started.
+[WIFI] SSID: CHOTUDIGICAM
+[WIFI] IP: 192.168.4.1
+[HTTP] Web server started on port 80.
+```
+
+- Camera sensor PID reported: `0x3660` (OV3660).
+- Camera initialization: successful.
+- microSD mount in 1-bit mode: successful.
+- Reported card capacity: 3781 MB.
+- Reported used space: 166 MB.
+- Wi-Fi access point: started successfully.
+- SSID: `CHOTUDIGICAM`.
+- Access point IP: `192.168.4.1`.
+- HTTP server: started on port 80.
+- Owner reported Phase 3 successful and supplied three 320 × 240 camera JPEG images as evidence of the photo-transfer test.
+- The sketch is read-only; it does not format, delete, rename or write to the card.
+- M03 Wi-Fi gallery objective: **PASSED (owner-reported hardware test)**.
