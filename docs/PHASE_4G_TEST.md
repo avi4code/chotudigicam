@@ -1,45 +1,52 @@
-# Phase 4G — Wi-Fi First, Camera Second
+# Phase 4G — Wi-Fi first
 
-## Purpose
-Isolate the Phase 4F brownout by starting the Wi-Fi access point before camera initialisation.
+## What this test does
 
-## Firmware
-`firmware/phase4g_wifi_first_camera_push_shutter/phase4g_wifi_first_camera_push_shutter.ino`
+- Starts the Wi-Fi access point first.
+- Starts the HTTP server.
+- Initializes the OV3660 after Wi-Fi is running.
+- Uses GPIO13 as a push-button shutter.
+- Keeps the latest JPEG in RAM and serves it at `/photo.jpg`.
+- Does not use the microSD card.
 
-## Scope
-- Starts the `CHOTUDIGICAM` Wi-Fi access point first.
-- Starts the HTTP server after the AP reports success.
-- Initialises the OV3660 camera only after Wi-Fi startup.
-- Uses GPIO13 as a momentary push-button shutter (button between GPIO13 and GND, using INPUT_PULLUP).
-- Keeps the latest captured JPEG in RAM and serves it at `/photo.jpg`.
-- Does not include or initialise SD_MMC.
-- Does not use GPIO4.
+## Wiring
+
+Button pin 1 to GPIO13. Button pin 2 to GND. The input uses INPUT_PULLUP.
+
+Keep GPIO4 unused. Turn power off before changing wiring.
 
 ## Upload
-1. Open the Phase 4G sketch in Arduino IDE.
-2. Select **AI Thinker ESP32-CAM** and set upload speed to 115200.
-3. Connect GPIO0 to GND for upload, then remove that connection and reset for normal boot.
-4. Open Serial Monitor at 115200 baud.
 
-## Expected startup order
+1. Open `firmware/phase4g_wifi_first_camera_push_shutter/phase4g_wifi_first_camera_push_shutter.ino`.
+2. Select AI Thinker ESP32-CAM.
+3. Upload at 115200 baud.
+4. Remove GPIO0 from GND after upload.
+5. Reset and open Serial Monitor at 115200 baud.
+
+Change the example Wi-Fi password in the sketch before using the access point.
+
+## Expected order
+
 ```text
 [WIFI] Starting access point...
 [WIFI] Access point started.
-[WIFI] SSID: CHOTUDIGICAM
-[WIFI] IP: 192.168.4.1
 [HTTP] Web server started on port 80.
-[WIFI] AP and HTTP server are running.
 [CAM] Initializing camera...
 [CAM] Sensor PID: 0x3660
 [CAM] Ready.
 [READY] Connect phone and open http://192.168.4.1/
 ```
 
-Connect a phone to the camera AP and open `http://192.168.4.1/`. Press the physical button to capture a photo. The browser polls for the latest image.
+Connect a phone to CHOTUDIGICAM and open `http://192.168.4.1/`. Press the button to take a photo.
 
-## Interpretation
-- Brownout before `[WIFI] Access point started.`: failure occurs during Wi-Fi startup.
-- Wi-Fi starts but brownout occurs during camera initialisation: the additional camera startup load or combined operating load may be involved.
-- Both start: test the browser and shutter.
+## How to read the result
 
-Changing startup order is diagnostic only; it does not repair an inadequate or unstable supply. A brownout is not proof of a particular component failure.
+- Reset before the AP starts: Wi-Fi startup is where the reset occurs.
+- AP starts, then reset during camera initialization: the reset happens at the next stage.
+- Both start: test the phone page and shutter.
+
+Changing startup order is only a diagnostic test. It does not fix a weak or unstable power supply.
+
+## Status
+
+Firmware prepared. Hardware test not run yet.
