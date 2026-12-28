@@ -69,10 +69,21 @@ Phase 4F removed SD from the sketch. The camera and PSRAM initialized, then the 
 E BOD: Brownout detector was triggered
 ```
 
-**Result: not passed.** The brownout happens during Wi-Fi startup in this test. Power supply stability still needs to be checked.
+**Result: not passed.** The brownout happened during Wi-Fi startup in this test.
 
-## 2026-12-29 — Phase 4G prepared
+## 2026-12-29 — Phase 4G Wi-Fi-first test
 
-Phase 4G changes the startup order. It starts Wi-Fi and the HTTP server before initializing the camera. The GPIO13 push button takes a photo and keeps the latest JPEG in RAM. SD is not used.
+Phase 4G starts Wi-Fi and the HTTP server before initializing the camera. The owner uploaded it and reported:
 
-**Status: firmware committed; hardware test not run yet.**
+- PSRAM detected; free heap 265624 bytes.
+- Wi-Fi access point started at 192.168.4.1.
+- HTTP server started on port 80.
+- OV3660 initialized (PID 0x3660) at 320 × 240.
+- GPIO13 push button triggered three captures.
+- JPEG sizes: 4131, 6371 and 6601 bytes.
+- No brownout occurred during this run.
+- SD was not initialized.
+
+The Serial output confirms camera startup and three shutter captures. Phone-side viewing of the photo URL has not yet been confirmed.
+
+**Result: Wi-Fi startup, camera initialization and shutter capture passed.** Browser photo viewing remains to be checked.
