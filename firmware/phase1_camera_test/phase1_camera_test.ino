@@ -1,14 +1,4 @@
-/*
-  Chotu DigiCam — Phase 1: Camera bring-up
-  Board: AI Thinker ESP32-CAM
-  Sensor target: OV3660
-
-  This test initializes the camera and repeatedly captures JPEG frames.
-  It does not use Wi-Fi or microSD yet.
-
-  Upload with GPIO0 connected to GND, then disconnect GPIO0 from GND
-  and reset the board for normal operation.
-*/
+// Phase 1: initialize the OV3660 and print JPEG frame details.
 
 #include <Arduino.h>
 #include "esp_camera.h"
