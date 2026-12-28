@@ -1,15 +1,4 @@
-/*
-  Chotu DigiCam — Phase 4F: Camera + Wi-Fi + Push-button shutter
-  Board: AI Thinker ESP32-CAM
-  Sensor: OV3660
-
-  No microSD access. Photos are kept in RAM and served at /photo.jpg.
-  GPIO13 push button: one side to GPIO13, other side to GND.
-  INPUT_PULLUP is used; pressed = LOW.
-
-  Upload with GPIO0 connected to GND. After upload, remove GPIO0-GND
-  and reset for normal operation.
-*/
+// Phase 4F: camera first, Wi-Fi second, GPIO13 push-button shutter.
 
 #include <Arduino.h>
 #include <WiFi.h>
