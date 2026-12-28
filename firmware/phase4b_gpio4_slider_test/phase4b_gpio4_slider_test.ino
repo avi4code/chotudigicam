@@ -1,27 +1,4 @@
-/*
-  Chotu DigiCam — Phase 4B: GPIO4 slider-switch input test
-  Board: AI Thinker ESP32-CAM
-
-  ISOLATED INPUT TEST ONLY:
-  - Reads one pole of the maintained slider switch on GPIO4.
-  - Reports stable state changes to Serial Monitor.
-  - Does not initialize camera, Wi-Fi or microSD.
-  - Does not capture photos or access card files.
-
-  GPIO4 is also associated with the onboard flash LED.
-  This test uses INPUT_PULLUP and a switch-to-GND connection.
-  The onboard LED may behave unexpectedly; stop if it stays lit,
-  the board resets, or the input is unstable.
-
-  Wiring (disconnect all power first):
-    GPIO4 -> slider terminal C (common)
-    GND   -> slider terminal A
-    B, D, E, F remain unconnected
-
-  Based on the owner's continuity readings:
-    Position 1: A-C connected -> GPIO4 LOW / ACTIVE
-    Position 2: C-E connected -> GPIO4 HIGH / INACTIVE
-*/
+// Phase 4B: test GPIO4 as a slider input; this pin is also the flash LED.
 
 #include <Arduino.h>
 
