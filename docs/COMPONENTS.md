@@ -1,25 +1,27 @@
-# Components and hardware status
+# Parts list
 
-## Confirmed and tested
+## Available
 
-| Component | Status | Notes |
-|---|---|---|
-| AI Thinker ESP32-CAM | Available and tested | Camera capture and microSD save tests passed |
-| OV3660 camera module | Available and tested | Repeated 320 × 240 JPEG capture reported |
-| FT232RL FTDI adapter | Available and tested | Upload succeeded after changing the USB cable; UART logic must be 3.3V |
-| microSD card, 4GB | Available; write-tested | Four JPEG files saved. Existing files must be preserved. No separate card reader is available or required for ESP32-CAM writes. |
-| Six-terminal toggle switch | Available; continuity-tested | Not connected to ESP32; see SWITCH_PINOUTS.md |
-| Six-terminal slider switch | Available; continuity-tested | Not connected to ESP32; see SWITCH_PINOUTS.md |
-| Multimeter | Available | Used for continuity tests |
-
-## Deferred or unconfirmed
-
-| Component/feature | Status |
+| Part | Notes |
 |---|---|
-| Display | Deferred; display-free prototype chosen |
-| Battery | Not confirmed |
-| Regulator/charging circuitry | Not confirmed |
-| Enclosure | Not started |
-| Wi-Fi photo gallery | Planned; not implemented or tested |
+| AI Thinker ESP32-CAM | Camera and SD tests run |
+| OV3660 camera | Repeated 320 × 240 JPEG frames reported |
+| FT232RL FTDI adapter | Used for upload and Serial Monitor; use 3.3V UART logic |
+| 4GB microSD card | JPEG saves reported in Phase 2 |
+| 2-pin momentary button | Intended for the GPIO13 shutter test |
+| Six-terminal toggle switch | Continuity-tested; used in isolated GPIO13 tests |
+| Six-terminal slider switch | Continuity-tested; GPIO4 test was rejected |
+| TP4056 board | Available; not connected to the camera |
+| Two separate 3.7V Li-ion cells | Not connected; exact cell details and condition still need checking |
+| Multimeter | Used for continuity tests |
+| Solderless breadboard | Available |
 
-Confirm exact parts and electrical ratings before finalizing wiring or firmware.
+## Not done yet
+
+- Battery power circuit
+- 5V boost/regulation
+- Enclosure
+- Display
+- Battery runtime test
+
+The ESP32-CAM needs a stable 5V supply. A TP4056 charger board alone does not provide a regulated 5V output. Do not connect the two cells together until their type, condition and compatibility have been checked.
