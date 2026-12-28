@@ -25,28 +25,30 @@ Keep GPIO4 unused. Turn power off before changing wiring.
 
 Change the example Wi-Fi password in the sketch before using the access point.
 
-## Expected order
+## Reported test
 
-```text
-[WIFI] Starting access point...
-[WIFI] Access point started.
-[HTTP] Web server started on port 80.
-[CAM] Initializing camera...
-[CAM] Sensor PID: 0x3660
-[CAM] Ready.
-[READY] Connect phone and open http://192.168.4.1/
-```
+The owner reported the following sequence:
 
-Connect a phone to CHOTUDIGICAM and open `http://192.168.4.1/`. Press the button to take a photo.
+- PSRAM detected; free heap reported as 265624 bytes.
+- Wi-Fi access point started.
+- HTTP server started on port 80.
+- OV3660 initialized with sensor PID 0x3660.
+- Camera resolution was 320 × 240.
+- Three button presses produced three JPEG captures.
 
-## How to read the result
+Reported photo sizes:
+- Photo 1: 4131 bytes
+- Photo 2: 6371 bytes
+- Photo 3: 6601 bytes
 
-- Reset before the AP starts: Wi-Fi startup is where the reset occurs.
-- AP starts, then reset during camera initialization: the reset happens at the next stage.
-- Both start: test the phone page and shutter.
+No brownout occurred during this run. The SD card was not initialized. The Serial output confirmed capture, but phone-side viewing at `/photo.jpg` has not yet been confirmed.
 
-Changing startup order is only a diagnostic test. It does not fix a weak or unstable power supply.
+**Result: Wi-Fi, camera initialization and physical shutter capture passed.**
 
-## Status
+## Serial output note
 
-Firmware prepared. Hardware test not run yet.
+The SSID and IP lines in the reported output displayed a literal `\n`. This is a formatting issue in the Serial output, not evidence of a Wi-Fi failure.
+
+## Next check
+
+Connect a phone to CHOTUDIGICAM, open `http://192.168.4.1/`, press the button and check whether the latest photo appears. The current sketch keeps the latest photo in RAM only.
