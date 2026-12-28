@@ -1,17 +1,4 @@
-/*
-  Chotu DigiCam — Phase 2: Camera + microSD save test
-  Board: AI Thinker ESP32-CAM
-  Sensor target: OV3660
-
-  IMPORTANT:
-  - This sketch does NOT format the card.
-  - It does NOT delete or overwrite existing files.
-  - It searches for an unused CHOTUxxxxx.JPG filename before creating a photo.
-  - If the card cannot be mounted, it stops without changing the card.
-
-  Upload with GPIO0 connected to GND. After upload, disconnect GPIO0
-  from GND and reset the board for normal operation.
-*/
+// Phase 2: save camera JPEGs to unused microSD filenames.
 
 #include <Arduino.h>
 #include "esp_camera.h"
