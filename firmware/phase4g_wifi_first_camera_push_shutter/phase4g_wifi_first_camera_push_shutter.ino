@@ -272,8 +272,8 @@ void setup() {
   }
 
   Serial.println("[WIFI] Access point started.");
-  Serial.printf("[WIFI] SSID: %s\\n", AP_SSID);
-  Serial.printf("[WIFI] IP: %s\\n", WiFi.softAPIP().toString().c_str());
+  Serial.printf("[WIFI] SSID: %s\n", AP_SSID);
+  Serial.printf("[WIFI] IP: %s\n", WiFi.softAPIP().toString().c_str());
   startWebServer();
   Serial.println("[WIFI] AP and HTTP server are running.");
 
