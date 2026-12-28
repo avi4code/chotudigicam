@@ -19,11 +19,11 @@ The sketch initialized the camera, then reset when Wi-Fi started. SD was not inc
 
 ### Phase 4G — Wi-Fi first, camera second
 
-The access point and HTTP server started before the camera. The OV3660 initialized and the GPIO13 push button triggered three successful JPEG captures at 320 × 240. The largest reported frame was 6601 bytes.
+The access point and HTTP server started before the camera. The OV3660 initialized and the GPIO13 push button triggered three successful JPEG captures at 320 × 240. The latest photo was opened through the browser at `http://192.168.4.1/`.
 
-The latest photo is kept in RAM and served at `/photo.jpg`. SD is not included. The Serial output confirms capture, but phone-side viewing still needs confirmation.
+The latest photo is kept in RAM and served at `/photo.jpg`. SD is not included.
 
-**Status: startup and shutter capture passed. Browser viewing pending.**
+**Status: passed — Wi-Fi startup, camera, shutter capture and browser access.**
 
 ## GPIO notes
 
