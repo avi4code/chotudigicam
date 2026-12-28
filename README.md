@@ -1,22 +1,23 @@
 # Chotu DigiCam
 
-A small digital camera project built around an AI Thinker ESP32-CAM and an OV3660 camera.
+A small camera project using an AI Thinker ESP32-CAM and an OV3660 sensor. I'm building and testing it in stages.
 
-I'm building it in stages. The first version has no display. It saves photos to a microSD card and can serve them over Wi-Fi.
+The current prototype has no display. It can save photos to a microSD card, and an earlier test served existing photos over Wi-Fi.
 
 ## Hardware
 
 - AI Thinker ESP32-CAM
-- OV3660 camera
-- FT232RL FTDI adapter for upload and serial output
+- OV3660 camera module
+- FT232RL FTDI adapter for uploading and Serial Monitor
 - 4GB microSD card
-- 2-pin push button for the shutter
-- DPDT toggle and slider switches (tested, not both used)
-- TP4056 charging board and two separate 3.7V cells (not connected to the camera yet)
+- 2-pin momentary push button
+- Six-terminal toggle and slider switches (continuity-tested)
+- TP4056 charging board
+- Two separate 3.7V Li-ion cells (not connected)
 
-## Software
+## Libraries
 
-The sketches use the ESP32 Arduino core and its built-in libraries:
+The sketches use libraries included with the ESP32 Arduino core:
 
 - `esp_camera.h`
 - `WiFi.h`
@@ -24,45 +25,42 @@ The sketches use the ESP32 Arduino core and its built-in libraries:
 - `FS.h`
 - `SD_MMC.h`
 
-No extra display or web framework is needed for the current tests.
+## Uploading
 
-## Running a sketch
-
-1. Open the sketch you want from the `firmware` folder in Arduino IDE.
+1. Open the required `.ino` file from `firmware` in Arduino IDE.
 2. Select **AI Thinker ESP32-CAM**.
-3. Use 115200 upload speed if the upload is unreliable.
+3. Set upload speed to 115200 if uploads are unreliable.
 4. Connect GPIO0 to GND for upload mode.
-5. Upload, remove GPIO0 from GND, then reset the board.
-6. Open Serial Monitor at 115200 baud.
+5. Upload the sketch.
+6. Remove GPIO0 from GND and reset the board.
+7. Open Serial Monitor at 115200 baud.
 
-For the FTDI connection, cross TX and RX and connect GND. Use a suitable stable 5V supply for the ESP32-CAM. The FTDI adapter's 5V output may not supply enough current.
+For FTDI serial, connect TXD to U0R, RXD to U0T and GND to GND. The ESP32-CAM needs a stable regulated 5V supply. The FTDI adapter's 5V output may not provide enough current. UART signals must be 3.3V logic.
 
-## Firmware
+## Sketches
 
-| Sketch | What it does | Status |
+| Folder | Purpose | Current result |
 |---|---|---|
-| `phase1_camera_test` | Starts the camera and captures JPEG frames | Tested |
-| `phase2_sd_test` | Saves JPEGs to microSD using unused filenames | Tested |
-| `phase3_wifi_gallery` | Serves existing SD photos over a local Wi-Fi page | Tested |
-| `phase4a_gpio13_switch_test` | Checks the GPIO13 toggle input | Tested |
-| `phase4b_gpio4_slider_test` | Tests GPIO4 as a slider input | Rejected; flash LED interfered |
-| `phase4c_gpio4_untouched_test` | Leaves GPIO4 alone and checks the board | Tested |
-| `phase4d_toggle_shutter_logic` | Tests one event per toggle movement | Tested |
+| `phase1_camera_test` | Camera and JPEG frame test | Passed |
+| `phase2_sd_test` | Save JPEGs to microSD | Passed |
+| `phase3_wifi_gallery` | Browse and download existing SD photos over Wi-Fi | Passed |
+| `phase4a_gpio13_switch_test` | Read the GPIO13 toggle switch | Passed |
+| `phase4b_gpio4_slider_test` | Test GPIO4 as a slider input | Rejected; flash LED interfered |
+| `phase4c_gpio4_untouched_test` | Run without configuring GPIO4 | Passed |
+| `phase4d_toggle_shutter_logic` | Test one shutter event per toggle movement | Passed |
 | `phase4e_camera_sd_shutter` | Camera, SD, toggle and Wi-Fi together | Brownout during startup |
 | `phase4f_camera_wifi_push_shutter` | Camera first, then Wi-Fi and push button | Brownout during Wi-Fi startup |
 | `phase4g_wifi_first_camera_push_shutter` | Wi-Fi first, then camera and push button | Not tested yet |
 
-The Phase 1–3 tests and the isolated GPIO13 tests passed in hardware. Phase 4E and 4F reset with a brownout message. Phase 4G changes the startup order to help narrow that down.
+The Phase 1–3 results and isolated GPIO13 tests were confirmed on the hardware. Phase 4E and 4F reset with a brownout message. Phase 4G changes the startup order to help narrow down the cause.
 
-## Known issues
+## Known Issues
 
-- The board has reset during Wi-Fi startup with the current test power arrangement.
-- Battery power and charging have not been wired or tested.
-- The TP4056 board is not a 5V boost converter.
-- The latest push-button sketches keep the photo in RAM; they do not save it to the SD card.
+- Wi-Fi startup has caused brownout resets with the current test power setup.
+- Battery power has not been connected or tested.
+- The TP4056 board does not boost the battery voltage to 5V.
+- Phase 4F and 4G keep the latest photo in RAM; they do not save it to the SD card.
 - Shutter delay and battery life have not been measured.
-- GPIO4 is not being used because it also controls the onboard flash LED.
+- GPIO4 is not being used for a control because it is connected to the onboard flash LED.
 
-## Notes
-
-See the files in `docs` for wiring, test notes and the development log. The sketches are uploaded manually from Arduino IDE; this repo does not change the local IDE installation.
+See `docs` for wiring and test notes. The sketches are uploaded manually. Nothing in this repository changes the local Arduino IDE installation.
