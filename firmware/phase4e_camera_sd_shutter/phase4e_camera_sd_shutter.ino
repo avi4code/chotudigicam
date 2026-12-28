@@ -1,32 +1,4 @@
-/*
-  Chotu DigiCam — Phase 4E: physical shutter + camera + microSD + Wi-Fi gallery
-  Board: AI Thinker ESP32-CAM
-  Camera: OV3660
-  Storage: SD_MMC, 1-bit mode
-
-  Controls:
-    GPIO13 maintained toggle, INPUT_PULLUP
-    OFF (HIGH) -> ON (LOW): capture and save exactly one JPEG
-    ON (LOW) -> OFF (HIGH): rearm for the next photo
-    If switch is ON during startup, no photo is taken; move it OFF first.
-
-  Wiring:
-    GPIO13 -> toggle terminal C
-    GND    -> toggle terminal A
-    B, D, E, F unused
-    Keep the metal slider disconnected.
-
-  Storage safety:
-    - Never formats or deletes files.
-    - Scans for an unused /CHOTUxxxxx.JPG name before opening.
-    - Uses FILE_APPEND only after confirming the name does not exist.
-    - Stops saving if SD mount fails.
-  
-  Wi-Fi:
-    AP SSID: CHOTUDIGICAM
-    Change AP_PASSWORD to your own private password (8+ characters).
-    Phone gallery: http://192.168.4.1/
-*/
+// Phase 4E: toggle shutter, camera, microSD saving and Wi-Fi gallery.
 
 #include <Arduino.h>
 #include <WiFi.h>
