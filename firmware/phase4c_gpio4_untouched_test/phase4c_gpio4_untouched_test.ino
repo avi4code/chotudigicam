@@ -1,21 +1,4 @@
-/*
-  CHOTU DIGICAM - PHASE 4C
-  GPIO4-UNTOUCHED DIAGNOSTIC
-
-  Purpose:
-  - Check the onboard flash LED with GPIO4 left untouched by this sketch.
-  - Confirm that the ESP32-CAM boots and Serial remains operational.
-
-  This sketch intentionally does NOT:
-  - call pinMode() or digitalWrite() on GPIO4
-  - initialize the camera, Wi-Fi, or microSD
-  - connect to or read either physical switch
-
-  Hardware:
-  - AI Thinker ESP32-CAM
-  - FTDI UART for upload and Serial Monitor
-  - No switch wires connected
-*/
+// Phase 4C: check boot and Serial with GPIO4 left untouched.
 
 void setup() {
   Serial.begin(115200);
