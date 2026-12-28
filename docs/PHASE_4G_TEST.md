@@ -35,20 +35,21 @@ The owner reported the following sequence:
 - OV3660 initialized with sensor PID 0x3660.
 - Camera resolution was 320 × 240.
 - Three button presses produced three JPEG captures.
+- The phone/browser page at `http://192.168.4.1/` was opened and the camera photo was visible.
 
 Reported photo sizes:
 - Photo 1: 4131 bytes
 - Photo 2: 6371 bytes
 - Photo 3: 6601 bytes
 
-No brownout occurred during this run. The SD card was not initialized. The Serial output confirmed capture, but phone-side viewing at `/photo.jpg` has not yet been confirmed.
+No brownout occurred during this run. The SD card was not initialized.
 
-**Result: Wi-Fi, camera initialization and physical shutter capture passed.**
+**Result: passed — Wi-Fi, camera initialization, physical shutter capture and browser photo access.**
 
 ## Serial output note
 
 The SSID and IP lines in the reported output displayed a literal `\n`. This is a formatting issue in the Serial output, not evidence of a Wi-Fi failure.
 
-## Next check
+## Current limitation
 
-Connect a phone to CHOTUDIGICAM, open `http://192.168.4.1/`, press the button and check whether the latest photo appears. The current sketch keeps the latest photo in RAM only.
+The sketch keeps only the latest photo in RAM. It does not save photos to the microSD card.
