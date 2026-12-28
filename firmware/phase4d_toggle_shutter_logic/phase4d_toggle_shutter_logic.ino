@@ -1,23 +1,4 @@
-/*
-  Chotu DigiCam — Phase 4D: maintained-toggle shutter logic test
-  Board: AI Thinker ESP32-CAM
-
-  LOGIC TEST ONLY:
-  - Reads the already-tested maintained toggle on GPIO13.
-  - One debounced OFF -> ON transition emits exactly one SHUTTER EVENT.
-  - Returning ON -> OFF rearms the next photo.
-  - Does NOT initialize camera, Wi-Fi or microSD.
-  - Does NOT capture or write files.
-
-  Wiring (power OFF while connecting):
-    GPIO13 -> toggle terminal C (common)
-    GND    -> toggle terminal A
-    B, D, E, F remain unconnected
-
-  Based on the owner's continuity test:
-    Position 1: C-E connected => GPIO13 HIGH => OFF / READY
-    Position 2: A-C connected => GPIO13 LOW  => ON / trigger
-*/
+// Phase 4D: test one shutter event per GPIO13 toggle cycle.
 
 #include <Arduino.h>
 
