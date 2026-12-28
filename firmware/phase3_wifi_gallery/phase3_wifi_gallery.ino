@@ -1,17 +1,4 @@
-/*
-  Chotu DigiCam — Phase 3: Wi-Fi photo gallery (read-only)
-  Board: AI Thinker ESP32-CAM
-  Camera: OV3660
-  Storage: SD_MMC, 1-bit mode
-
-  This milestone is deliberately READ-ONLY:
-  - Does not capture or save new photos.
-  - Does not format, delete, rename or overwrite files.
-  - Serves existing JPEG files from the microSD card over a local Wi-Fi AP.
-
-  Before using: change AP_PASSWORD to a private password of at least 8 characters.
-  Upload with GPIO0 connected to GND, then remove GPIO0-GND before normal boot.
-*/
+// Phase 3: browse and download existing microSD photos over Wi-Fi.
 
 #include <Arduino.h>
 #include <WiFi.h>
