@@ -1,48 +1,50 @@
 # Project plan
 
-## Product direction
+## Current build
 
-A compact retro/Y2K-style standalone digital camera based on the AI Thinker ESP32-CAM and OV3660.
+A small digital camera based on the AI Thinker ESP32-CAM and OV3660.
 
-Current direction:
-- Display-free prototype initially.
-- Capture JPEG photos to the existing 4GB microSD card.
-- Add a phone-connected Wi-Fi gallery for browsing and downloading photos.
-- Add physical controls after safe GPIO mapping.
-- Add battery power and a compact enclosure after core functions are stable.
-- Display and retro on-device UI are deferred optional features.
+The first version is display-free. It uses the microSD card for photos and a phone browser for Wi-Fi access.
 
-## Milestones
+## Progress
 
-### M01 — Camera bring-up
-Initialize OV3660, capture JPEG frames and print diagnostics.
-**Status: PASSED.** Repeated 320 × 240 JPEG captures were reported.
+### Phase 1 — Camera
+OV3660 initialization and JPEG frame capture.
 
-### M02 — microSD storage
-Mount the existing card without formatting and save JPEGs under unused filenames.
-**Status: PASSED for capture-to-card writes.** Four saves reported: CHOTU00002.JPG through CHOTU00005.JPG. Viewing those files on another device is not yet verified.
+**Passed.** Repeated 320 × 240 JPEG frames were reported.
 
-### M03 — Wi-Fi photo transfer
-Create a password-protected ESP32-CAM access point. A phone connects directly (no internet required) and uses a browser gallery to preview/list and download JPEGs.
-**Status: PASSED (owner-reported hardware test).** The read-only AP + browser gallery sketch at `firmware/phase3_wifi_gallery/phase3_wifi_gallery.ino` was uploaded and run. Serial output confirmed the OV3660, SD mount, AP at `192.168.4.1` and HTTP server on port 80. The owner reported the phase successful and supplied three 320 × 240 JPEG images.
+### Phase 2 — microSD
+Mount the existing 4GB card and save photos using unused filenames.
 
-### M04 — Physical controls
-Use the tested toggle and slider switches only after confirming orientation and reviewing GPIO constraints. Implement state-change handling and preserve unique filenames.
-**Status: PLANNING / GPIO REVIEW.** Switches are continuity-tested but not wired. GPIO13 is the first candidate for a shutter input; GPIO4 may be considered for Wi-Fi mode with an onboard flash LED caveat. See `docs/PHASE_4_PLAN.md`.
+**Passed.** Four saves were reported, from CHOTU00002.JPG to CHOTU00005.JPG. Opening those files on another device has not been checked.
 
-### M05 — Standalone integration
-Choose suitable battery/power regulation/charging, measure runtime, design enclosure and test reliability.
-**Status: NOT STARTED.**
+### Phase 3 — Wi-Fi gallery
+Connect a phone to the ESP32-CAM access point and browse/download photos already on the card.
 
-### Optional later milestone — Display
-Consider live preview, photo review and retro UI.
-**Status: DEFERRED.**
+**Passed.** The owner reported that the gallery and downloads worked.
 
-## Working rules
+### Phase 4 — Controls
+Test switches and connect a shutter control.
 
-- Work one milestone at a time and require owner-run hardware tests before marking features complete.
-- Do not invent test results.
-- Supply source code and manual instructions; owner performs Arduino IDE uploads.
-- Do not install, move, configure or modify the owner's Arduino IDE or board packages.
-- Confirm exact parts and pinouts before writing dependent firmware.
-- Never format the existing microSD card or intentionally delete/overwrite existing files.
+- GPIO13 toggle input: passed.
+- GPIO13 one-shot toggle logic: passed.
+- GPIO4 slider input: rejected because of its connection to the flash LED.
+- Phase 4E camera + SD + Wi-Fi + toggle: brownout during startup.
+- Phase 4F camera + Wi-Fi + push button: brownout when Wi-Fi started.
+- Phase 4G Wi-Fi-first startup: firmware prepared; hardware test not run yet.
+
+### Phase 5 — Battery and enclosure
+Choose a suitable protected battery setup and 5V power stage, then test runtime and make an enclosure.
+
+**Not started.** The TP4056 and two separate cells are not connected.
+
+### Display
+Optional. Not part of the current prototype.
+
+## Working notes
+
+- Test one change at a time.
+- Only mark a phase passed after a hardware test.
+- Keep existing SD card files. Do not format or delete them.
+- Uploads are done manually by the owner in the existing Arduino IDE.
+- Check GPIO use before adding controls.
