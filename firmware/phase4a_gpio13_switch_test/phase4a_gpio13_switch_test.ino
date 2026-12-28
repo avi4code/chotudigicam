@@ -1,22 +1,4 @@
-/*
-  Chotu DigiCam — Phase 4A: GPIO13 shutter-switch input test
-  Board: AI Thinker ESP32-CAM
-
-  TEST ONLY:
-  - Reads one maintained toggle-switch pole on GPIO13.
-  - Prints state changes to Serial Monitor.
-  - Does not initialize camera, Wi-Fi or microSD.
-  - Does not capture, save, format, delete or modify files.
-
-  Wiring (power OFF while connecting):
-    GPIO13 -> switch terminal C (common)
-    GND    -> switch terminal A
-    B, D, E, F remain unconnected
-
-  Based on the owner's continuity test:
-    Position 1: C-E and D-F connected (GPIO13 should read HIGH)
-    Position 2: A-C and B-D connected (GPIO13 should read LOW)
-*/
+// Phase 4A: check the GPIO13 toggle input.
 
 #include <Arduino.h>
 
