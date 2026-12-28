@@ -1,15 +1,4 @@
-/*
-  Chotu DigiCam — Phase 4G: Wi-Fi first, then camera + push-button shutter
-  Board: AI Thinker ESP32-CAM
-  Sensor: OV3660
-
-  No microSD access. Photos are kept in RAM and served at /photo.jpg.
-  GPIO13 push button: one side to GPIO13, other side to GND.
-  INPUT_PULLUP is used; pressed = LOW.
-
-  Upload with GPIO0 connected to GND. After upload, remove GPIO0-GND
-  and reset for normal operation.
-*/
+// Phase 4G: Wi-Fi first, then camera; GPIO13 takes a RAM-only photo.
 
 #include <Arduino.h>
 #include <WiFi.h>
@@ -294,7 +283,7 @@ void setup() {
     return;
   }
 
-    Serial.println("[READY] Connect phone and open http://192.168.4.1/");
+  Serial.println("[READY] Connect phone and open http://192.168.4.1/");
 }
 
 void loop() {
