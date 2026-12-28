@@ -2,7 +2,7 @@
 
 A small camera project using an AI Thinker ESP32-CAM and an OV3660 sensor. I'm building and testing it in stages.
 
-The current prototype has no display. It can save photos to a microSD card, and an earlier test served existing photos over Wi-Fi.
+The prototype has no display. It can save photos to a microSD card. It can also start a Wi-Fi access point and serve a RAM photo in the browser.
 
 ## Hardware
 
@@ -11,7 +11,7 @@ The current prototype has no display. It can save photos to a microSD card, and 
 - FT232RL FTDI adapter for uploading and Serial Monitor
 - 4GB microSD card
 - 2-pin momentary push button
-- Six-terminal toggle and slider switches (continuity-tested)
+- Six-terminal toggle and slider switches
 - TP4056 charging board
 - Two separate 3.7V Li-ion cells (not connected)
 
@@ -50,17 +50,18 @@ For FTDI serial, connect TXD to U0R, RXD to U0T and GND to GND. The ESP32-CAM ne
 | `phase4d_toggle_shutter_logic` | Test one shutter event per toggle movement | Passed |
 | `phase4e_camera_sd_shutter` | Camera, SD, toggle and Wi-Fi together | Brownout during startup |
 | `phase4f_camera_wifi_push_shutter` | Camera first, then Wi-Fi and push button | Brownout during Wi-Fi startup |
-| `phase4g_wifi_first_camera_push_shutter` | Wi-Fi first, then camera and push button | Not tested yet |
+| `phase4g_wifi_first_camera_push_shutter` | Wi-Fi first, then camera and push button | Camera, AP and 3 shutter captures passed |
 
-The Phase 1–3 results and isolated GPIO13 tests were confirmed on the hardware. Phase 4E and 4F reset with a brownout message. Phase 4G changes the startup order to help narrow down the cause.
+Phase 4G started the access point and HTTP server, initialized the OV3660, and captured three JPEGs using the GPIO13 button. The photos were kept in RAM. Browser viewing still needs confirmation.
 
 ## Known Issues
 
-- Wi-Fi startup has caused brownout resets with the current test power setup.
+- Phase 4E and 4F had brownout resets. Phase 4G ran successfully, but the power supply still needs proper testing.
 - Battery power has not been connected or tested.
 - The TP4056 board does not boost the battery voltage to 5V.
-- Phase 4F and 4G keep the latest photo in RAM; they do not save it to the SD card.
+- Phase 4G keeps only the latest photo in RAM. It does not save to the SD card.
+- Phone-side photo viewing for Phase 4G has not yet been confirmed.
 - Shutter delay and battery life have not been measured.
-- GPIO4 is not being used for a control because it is connected to the onboard flash LED.
+- GPIO4 is not used for a control because it is connected to the onboard flash LED.
 
 See `docs` for wiring and test notes. The sketches are uploaded manually. Nothing in this repository changes the local Arduino IDE installation.
