@@ -2,7 +2,7 @@
 
 A small camera project using an AI Thinker ESP32-CAM and an OV3660 sensor. I'm building and testing it in stages.
 
-The prototype has no display. It can save photos to a microSD card. It can also start a Wi-Fi access point and serve a RAM photo in the browser.
+The prototype has no display. It can save photos to a microSD card. It can also start a Wi-Fi access point and show the latest RAM photo in a browser.
 
 ## Hardware
 
@@ -50,9 +50,9 @@ For FTDI serial, connect TXD to U0R, RXD to U0T and GND to GND. The ESP32-CAM ne
 | `phase4d_toggle_shutter_logic` | Test one shutter event per toggle movement | Passed |
 | `phase4e_camera_sd_shutter` | Camera, SD, toggle and Wi-Fi together | Brownout during startup |
 | `phase4f_camera_wifi_push_shutter` | Camera first, then Wi-Fi and push button | Brownout during Wi-Fi startup |
-| `phase4g_wifi_first_camera_push_shutter` | Wi-Fi first, then camera and push button | Camera, AP and 3 shutter captures passed |
+| `phase4g_wifi_first_camera_push_shutter` | Wi-Fi first, then camera and push button | Passed; browser photo access confirmed |
 
-Phase 4G started the access point and HTTP server, initialized the OV3660, and captured three JPEGs using the GPIO13 button. The photos were kept in RAM. Browser viewing still needs confirmation.
+Phase 4G started the access point and HTTP server, initialized the OV3660, and captured three JPEGs using the GPIO13 button. The latest photo was then viewed through the phone/browser page. Photos are kept in RAM.
 
 ## Known Issues
 
@@ -60,7 +60,6 @@ Phase 4G started the access point and HTTP server, initialized the OV3660, and c
 - Battery power has not been connected or tested.
 - The TP4056 board does not boost the battery voltage to 5V.
 - Phase 4G keeps only the latest photo in RAM. It does not save to the SD card.
-- Phone-side photo viewing for Phase 4G has not yet been confirmed.
 - Shutter delay and battery life have not been measured.
 - GPIO4 is not used for a control because it is connected to the onboard flash LED.
 
