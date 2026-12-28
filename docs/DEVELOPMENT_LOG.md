@@ -83,7 +83,6 @@ Phase 4G starts Wi-Fi and the HTTP server before initializing the camera. The ow
 - JPEG sizes: 4131, 6371 and 6601 bytes.
 - No brownout occurred during this run.
 - SD was not initialized.
+- The phone/browser page at 192.168.4.1 opened and displayed the photo.
 
-The Serial output confirms camera startup and three shutter captures. Phone-side viewing of the photo URL has not yet been confirmed.
-
-**Result: Wi-Fi startup, camera initialization and shutter capture passed.** Browser photo viewing remains to be checked.
+**Result: passed — Wi-Fi startup, camera initialization, shutter capture and browser photo access.**
