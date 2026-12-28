@@ -1,47 +1,48 @@
-# Hardware wiring and pin constraints
+# Wiring notes
 
-## Current programming connection
+## FTDI and ESP32-CAM
 
-| FTDI adapter | ESP32-CAM |
+| FTDI | ESP32-CAM |
 |---|---|
-| TXD | U0R / GPIO3 (RX) |
-| RXD | U0T / GPIO1 (TX) |
+| TXD | U0R / GPIO3 |
+| RXD | U0T / GPIO1 |
 | GND | GND |
-| Regulated 5V supply | 5V pin |
 
-Use a stable regulated 5V supply suitable for the ESP32-CAM. Do not assume the FTDI adapter's 5V output can power the camera reliably. If a separate supply powers the board, share ground with the FTDI adapter.
+Power the ESP32-CAM from a stable regulated 5V supply suitable for the board. Do not assume the FTDI adapter's 5V output can handle camera and Wi-Fi current. If using a separate supply, share GND with the FTDI adapter. Do not connect two 5V sources together.
 
-ESP32 UART/GPIO signals are 3.3V logic. Confirm the FTDI UART logic level is 3.3V; its VCC power selection is separate. Never apply 5V logic to ESP32 pins.
+ESP32 GPIO and UART signals use 3.3V logic. Do not apply 5V logic to any ESP32 pin.
 
 ## Upload mode
 
-1. Disconnect power before changing wiring.
+1. Turn power off before changing wires.
 2. Connect GPIO0 to GND.
-3. Connect UART, ground and suitable power.
-4. Upload using the already-installed Arduino IDE.
-5. Disconnect power, remove GPIO0-to-GND, then power/reset for normal boot.
+3. Connect FTDI TX, RX and GND.
+4. Power the board from the suitable 5V supply.
+5. Upload using the existing Arduino IDE.
+6. Turn power off, remove GPIO0 from GND, then restart normally.
 
 ## Camera
 
-The OV3660 ribbon must be seated and its locking tab secured. Never connect, disconnect or adjust it while powered.
+Make sure the OV3660 ribbon is seated and its locking tab is closed. Do not touch the ribbon while the board is powered.
 
-## Pin-planning constraints for future controls
+## GPIO notes
 
-The current camera and SD_MMC configuration leaves very few safe GPIOs:
-- Camera signals occupy multiple GPIOs, including GPIO0, 5, 18, 19, 21, 22, 23, 25, 26, 27 and 32, plus input-only camera data pins.
-- SD_MMC 1-bit mode uses GPIO14 (CLK), GPIO15 (CMD) and GPIO2 (D0).
-- GPIO1 and GPIO3 are used for Serial/UART diagnostics and programming.
-- GPIO0 is also a boot-strapping pin and camera XCLK.
-- GPIO2 and GPIO12 have boot-strapping considerations; GPIO4 drives the flash LED; GPIO16 may be used by PSRAM depending on the board.
-- GPIO13 passed an isolated maintained-toggle input test with INPUT_PULLUP. It is not yet integrated with photo capture.
-- GPIO4 did not pass the isolated slider test: LED toggled with the switch, no further Serial transitions appeared, and the measured line voltage was about 1.11V. Do not use GPIO4 for the final slider input in this wiring arrangement.
-- GPIO33 is associated with the onboard status LED and is not normally available as a header GPIO.
+- Camera signals use GPIO0, 5, 18, 19, 21, 22, 23, 25, 26, 27 and 32, plus input-only camera pins.
+- SD_MMC 1-bit mode uses GPIO14, GPIO15 and GPIO2.
+- GPIO1 and GPIO3 are used for Serial and upload.
+- GPIO0 is the camera clock and a boot-mode pin.
+- GPIO4 controls the onboard flash LED. The slider test on GPIO4 was rejected.
+- GPIO12 is a boot-strapping pin.
+- GPIO16 may be used by PSRAM.
+- GPIO13 passed isolated input tests and is used for the current push-button shutter tests.
+- GPIO33 is associated with the onboard status LED and is not normally available as a header pin.
 
-**Do not wire the slider to another GPIO without a reviewed pin/interface plan.** An external input expander or a revised control architecture may be needed.
+The ESP32-CAM has few spare GPIOs. Do not move the slider to another pin without checking the camera, SD, UART and boot requirements.
 
 ## Arduino IDE
 
-Use the already-installed Arduino IDE and board package; this project does not install, move, configure or modify them.
 - Board: AI Thinker ESP32-CAM
-- Upload speed: start at 115200 if higher speeds are unreliable
+- Upload speed: 115200 if needed
 - Serial Monitor: 115200 baud
+
+Use the existing Arduino IDE and board package. This project does not install or modify them.
