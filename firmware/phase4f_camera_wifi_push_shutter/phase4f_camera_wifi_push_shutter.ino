@@ -177,6 +177,8 @@ static void capturePhoto() {
 
   memcpy(copy, frame->buf, frame->len);
   const size_t copiedLength = frame->len;
+  const uint16_t capturedWidth = frame->width;
+  const uint16_t capturedHeight = frame->height;
   esp_camera_fb_return(frame);
 
   if (latestPhoto != nullptr) free(latestPhoto);
@@ -186,8 +188,8 @@ static void capturePhoto() {
 
   Serial.printf("[CAPTURE] Photo #%lu captured: %u x %u, %u bytes\n",
                 (unsigned long)photoNumber,
-                (unsigned int)frame->width,
-                (unsigned int)frame->height,
+                (unsigned int)capturedWidth,
+                (unsigned int)capturedHeight,
                 (unsigned int)latestPhotoLength);
   Serial.println("[CAPTURE] Latest photo is available at http://192.168.4.1/photo.jpg");
 }
