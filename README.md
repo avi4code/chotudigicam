@@ -1,62 +1,68 @@
 # Chotu DigiCam
 
-Retro/Y2K-inspired standalone digital camera using an AI Thinker ESP32-CAM and OV3660.
+A small digital camera project built around an AI Thinker ESP32-CAM and an OV3660 camera.
 
-**Current status:** Camera capture (Phase 1), microSD photo saving (Phase 2), and Wi-Fi photo gallery/transfer (Phase 3) have passed owner-run hardware tests. Both switches have been continuity-tested. The toggle input on GPIO13 passed its isolated hardware test. GPIO4 was tested for the slider but rejected because the flash LED interacted with the switch and input readings were unreliable.
+I'm building it in stages. The first version has no display. It saves photos to a microSD card and can serve them over Wi-Fi.
 
-## Current product direction
-
-The first prototype is display-free:
-- Capture JPEG photos and save them to the existing 4GB microSD card.
-- Add a password-protected ESP32-CAM Wi-Fi access point and a phone-browser gallery for browsing/downloading photos.
-- Add physical switch controls after safe GPIO mapping.
-- Add battery power and a compact enclosure after core features are stable.
-
-A display and retro on-device UI are deferred optional features.
-
-## Confirmed hardware
+## Hardware
 
 - AI Thinker ESP32-CAM
-- OV3660 camera module
-- FT232RL FTDI USB-to-TTL adapter
-- 4GB microSD card, tested for photo writes
-- Six-terminal toggle switch, continuity-tested but not wired
-- Six-terminal slider switch, continuity-tested but not wired
-- Multimeter
+- OV3660 camera
+- FT232RL FTDI adapter for upload and serial output
+- 4GB microSD card
+- 2-pin push button for the shutter
+- DPDT toggle and slider switches (tested, not both used)
+- TP4056 charging board and two separate 3.7V cells (not connected to the camera yet)
 
-See docs/COMPONENTS.md, docs/HARDWARE_WIRING.md and docs/SWITCH_PINOUTS.md.
+## Software
 
-## Milestone status
+The sketches use the ESP32 Arduino core and its built-in libraries:
 
-| Milestone | Status |
-|---|---|
-| M01 — Camera initialization and JPEG capture | Passed — repeated 320 × 240 captures |
-| M02 — Save JPEG photos to microSD | Passed — four successful saves reported |
-| M03 — Wi-Fi phone gallery and downloads | **Passed** — AP and HTTP server started; owner reports gallery/transfer successful |
-| M04A — GPIO13 toggle input test | **Passed** — both positions repeatedly detected |
-| M04B — Slider input | GPIO4 candidate rejected; alternate interface needed |
-| M04C — GPIO4-untouched diagnostic | **Passed** — flash LED stayed OFF; Serial heartbeat continued |
-| M05 — Battery, power management and enclosure | Not started |
-| Optional display/UI | Deferred |
+- `esp_camera.h`
+- `WiFi.h`
+- `WebServer.h`
+- `FS.h`
+- `SD_MMC.h`
 
-See docs/DEVELOPMENT_LOG.md for test evidence, docs/PROJECT_PLAN.md for milestones, and docs/PHASE_4_PLAN.md for the control plan.
+No extra display or web framework is needed for the current tests.
 
-## Firmware sketches
+## Running a sketch
 
-- firmware/phase1_camera_test/phase1_camera_test.ino — camera capture test.
-- firmware/phase2_sd_test/phase2_sd_test.ino — camera-to-microSD save test.\n- firmware/phase3_wifi_gallery/phase3_wifi_gallery.ino — read-only Wi-Fi photo gallery.
+1. Open the sketch you want from the `firmware` folder in Arduino IDE.
+2. Select **AI Thinker ESP32-CAM**.
+3. Use 115200 upload speed if the upload is unreliable.
+4. Connect GPIO0 to GND for upload mode.
+5. Upload, remove GPIO0 from GND, then reset the board.
+6. Open Serial Monitor at 115200 baud.
 
-Phase 2 used SD_MMC 1-bit mode and unique filenames. Four files were saved as CHOTU00002.JPG through CHOTU00005.JPG. The card was not intentionally formatted and existing files were not intentionally deleted. Opening the saved photos on another device has not yet been verified.
+For the FTDI connection, cross TX and RX and connect GND. Use a suitable stable 5V supply for the ESP32-CAM. The FTDI adapter's 5V output may not supply enough current.
 
-See [docs/PHASE_4A_TEST.md](docs/PHASE_4A_TEST.md) and [docs/PHASE_4B_TEST.md](docs/PHASE_4B_TEST.md) for switch test records and instructions.\n\n## Development workflow
+## Firmware
 
-Firmware is supplied as source code. The owner manually opens and uploads sketches in the already-installed Arduino IDE. This repository does not install, move, configure or modify the IDE or board packages; firmware is not compiled or uploaded on the owner's behalf.
+| Sketch | What it does | Status |
+|---|---|---|
+| `phase1_camera_test` | Starts the camera and captures JPEG frames | Tested |
+| `phase2_sd_test` | Saves JPEGs to microSD using unused filenames | Tested |
+| `phase3_wifi_gallery` | Serves existing SD photos over a local Wi-Fi page | Tested |
+| `phase4a_gpio13_switch_test` | Checks the GPIO13 toggle input | Tested |
+| `phase4b_gpio4_slider_test` | Tests GPIO4 as a slider input | Rejected; flash LED interfered |
+| `phase4c_gpio4_untouched_test` | Leaves GPIO4 alone and checks the board | Tested |
+| `phase4d_toggle_shutter_logic` | Tests one event per toggle movement | Tested |
+| `phase4e_camera_sd_shutter` | Camera, SD, toggle and Wi-Fi together | Brownout during startup |
+| `phase4f_camera_wifi_push_shutter` | Camera first, then Wi-Fi and push button | Brownout during Wi-Fi startup |
+| `phase4g_wifi_first_camera_push_shutter` | Wi-Fi first, then camera and push button | Not tested yet |
 
-## Electrical precautions
+The Phase 1–3 tests and the isolated GPIO13 tests passed in hardware. Phase 4E and 4F reset with a brownout message. Phase 4G changes the startup order to help narrow that down.
 
-- Use a stable regulated 5V supply for the ESP32-CAM; do not assume the FTDI adapter's 5V output can provide sufficient current.
-- ESP32 GPIO/UART signals are 3.3V logic. Never apply 5V logic to ESP32 pins.
-- FTDI TXD -> ESP32-CAM U0R; FTDI RXD -> U0T; connect GND.
-- GPIO0 is connected to GND only for upload mode; remove that connection for normal boot.
-- Never connect or disconnect the camera ribbon while powered.
-- Do not format the existing microSD card or intentionally overwrite its files.
+## Known issues
+
+- The board has reset during Wi-Fi startup with the current test power arrangement.
+- Battery power and charging have not been wired or tested.
+- The TP4056 board is not a 5V boost converter.
+- The latest push-button sketches keep the photo in RAM; they do not save it to the SD card.
+- Shutter delay and battery life have not been measured.
+- GPIO4 is not being used because it also controls the onboard flash LED.
+
+## Notes
+
+See the files in `docs` for wiring, test notes and the development log. The sketches are uploaded manually from Arduino IDE; this repo does not change the local IDE installation.
